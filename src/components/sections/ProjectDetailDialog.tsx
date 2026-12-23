@@ -46,6 +46,11 @@ export function ProjectDetailDialog({
             <div className="pr-12">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge>{copy.projects.categories[project.category]}</Badge>
+                <Badge>
+                  {project.semester
+                    ? `${copy.projects.semesterPrefix} ${project.semester} · ${copy.projects.contexts[project.context]}`
+                    : copy.projects.contexts[project.context]}
+                </Badge>
                 <Badge>{project.year}</Badge>
                 <span className="font-mono text-xs text-fg-muted">
                   {project.metaTag}

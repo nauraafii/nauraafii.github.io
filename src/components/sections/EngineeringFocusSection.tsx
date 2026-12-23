@@ -62,7 +62,7 @@ export function EngineeringFocusSection() {
                   className="grid gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6"
                 >
                   <span className="font-mono text-xs text-fg-muted tabular-nums">
-                    {entry.period}
+                    {entry.period[locale]}
                   </span>
                   <div>
                     <p className="text-sm font-medium text-fg-primary">

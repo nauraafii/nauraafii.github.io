@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { m } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/AppProviders";
@@ -30,6 +30,12 @@ export function ProjectsSection({
 }: ProjectsSectionProps) {
   const { locale, copy } = usePreferences();
   const [filter, setFilter] = useState<FilterValue>("all");
+
+  const availableCategories = useMemo(() => {
+    const order: ProjectCategory[] = ["web", "systems", "embedded", "other"];
+    const present = new Set(projects.map((project) => project.category));
+    return order.filter((category) => present.has(category));
+  }, []);
 
   const filtered =
     filter === "all"
@@ -69,20 +75,16 @@ export function ProjectsSection({
                 >
                   {copy.projects.filters.all}
                 </TabsTab>
-                <TabsTab
-                  value="web"
-                  active={filter === "web"}
-                  layoutId="projects-filter-pill"
-                >
-                  {copy.projects.filters.web}
-                </TabsTab>
-                <TabsTab
-                  value="automation"
-                  active={filter === "automation"}
-                  layoutId="projects-filter-pill"
-                >
-                  {copy.projects.filters.automation}
-                </TabsTab>
+                {availableCategories.map((category) => (
+                  <TabsTab
+                    key={category}
+                    value={category}
+                    active={filter === category}
+                    layoutId="projects-filter-pill"
+                  >
+                    {copy.projects.categories[category]}
+                  </TabsTab>
+                ))}
               </TabsList>
             </TabsRoot>
           </div>
@@ -91,6 +93,9 @@ export function ProjectsSection({
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {filtered.map((project, index) => {
             const isFeaturedWide = filter === "all" && project.featured;
+            const contextLabel = project.semester
+              ? `${copy.projects.semesterPrefix} ${project.semester} · ${copy.projects.contexts[project.context]}`
+              : copy.projects.contexts[project.context];
 
             return (
               <m.article
@@ -105,7 +110,8 @@ export function ProjectsSection({
                 }}
                 className={cn(
                   "group flex flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-border-strong sm:p-6",
-                  isFeaturedWide && "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-8",
+                  isFeaturedWide &&
+                    "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-8",
                 )}
               >
                 <div className={cn(isFeaturedWide && "md:col-span-7")}>
@@ -120,6 +126,7 @@ export function ProjectsSection({
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge>{copy.projects.categories[project.category]}</Badge>
+                    <Badge>{contextLabel}</Badge>
                     <Badge>{project.year}</Badge>
                     {isFeaturedWide && (
                       <span className="font-mono text-xs text-accent-ink">

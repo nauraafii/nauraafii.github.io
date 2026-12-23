@@ -18,9 +18,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Naufal Abrar Afifi — Computer Engineering Portfolio",
+  title: "Naufal Abrar Afifi — Teknik Komputer PENS",
   description:
-    "Bilingual portfolio featuring frontend engineering, build automation, and testing projects by Naufal Abrar Afifi (PENS).",
+    "Arsip dan portofolio proyek Teknik Komputer PENS oleh Naufal Abrar Afifi, mencakup perangkat lunak, sistem, automasi, dan proyek kuliah.",
 };
 
 const themeInitScript = `

@@ -29,13 +29,12 @@ export interface UiCopy {
     subheading: string;
     filters: {
       all: string;
-      web: string;
-      automation: string;
     };
     featuredLabel: string;
     inspect: string;
     sourceCode: string;
     latestRelease: string;
+    semesterPrefix: string;
     dialog: {
       close: string;
       tabs: {
@@ -52,7 +51,14 @@ export interface UiCopy {
     };
     categories: {
       web: string;
-      automation: string;
+      systems: string;
+      embedded: string;
+      other: string;
+    };
+    contexts: {
+      coursework: string;
+      ukm: string;
+      personal: string;
     };
   };
   focus: {
@@ -69,7 +75,6 @@ export interface UiCopy {
     selectedRepos: string;
   };
   footer: {
-    builtWith: string;
     source: string;
   };
 }
@@ -78,7 +83,7 @@ export const dictionary: Record<Locale, UiCopy> = {
   id: {
     nav: {
       projects: "Proyek",
-      focus: "Fokus",
+      focus: "Ruang lingkup",
       contact: "Kontak",
       openMenu: "Buka menu navigasi",
       closeMenu: "Tutup menu navigasi",
@@ -89,10 +94,10 @@ export const dictionary: Record<Locale, UiCopy> = {
       primaryLabel: "Navigasi utama",
     },
     hero: {
-      eyebrow: "Teknik Komputer · PENS",
-      title: "Membangun antarmuka web dan alur build yang terukur.",
+      eyebrow: "Teknik Komputer · PENS (2025)",
+      title: "Arsip proyek kuliah dan rekayasa komputer.",
       intro:
-        "Saya Naufal Abrar Afifi. Halaman ini merangkum proyek frontend, automasi rilis Android, dan eksperimen UI yang saya kerjakan di kuliah maupun UKM Softdev.",
+        "Saya Naufal Abrar Afifi, mahasiswa Teknik Komputer di PENS angkatan 2025. Situs ini menghimpun proyek perangkat lunak, sistem, automasi, dan mata kuliah dari semester 1 hingga lulus.",
       primaryCta: "Lihat proyek",
       secondaryCta: "GitHub",
       workbenchLabel: "Ringkasan proyek aktif",
@@ -101,18 +106,17 @@ export const dictionary: Record<Locale, UiCopy> = {
       release: "Rilis terbaru",
     },
     projects: {
-      heading: "Proyek pilihan",
+      heading: "Proyek",
       subheading:
-        "Tiga proyek utama dengan fokus pada arsitektur komponen, validasi otomatis, dan dokumentasi yang jelas.",
+        "Daftar proyek dari kegiatan UKM, eksplorasi personal, dan tugas kuliah Teknik Komputer. Proyek baru ditambahkan secara bertahap setiap semester.",
       filters: {
         all: "Semua",
-        web: "Web",
-        automation: "Automasi",
       },
       featuredLabel: "Proyek utama",
       inspect: "Buka rincian",
       sourceCode: "Kode sumber",
       latestRelease: "Rilis",
+      semesterPrefix: "Semester",
       dialog: {
         close: "Tutup dialog",
         tabs: {
@@ -123,39 +127,45 @@ export const dictionary: Record<Locale, UiCopy> = {
         problemLabel: "Masalah yang diselesaikan",
         highlightsLabel: "Poin teknis",
         stackLabel: "Teknologi",
-        roleLabel: "Fokus kerja",
+        roleLabel: "Lingkup kerja",
         yearLabel: "Tahun",
         categoryLabel: "Kategori",
       },
       categories: {
-        web: "Web",
-        automation: "Automasi",
+        web: "Web & Aplikasi",
+        systems: "Sistem & Automasi",
+        embedded: "Embedded & Hardware",
+        other: "Rekayasa Lainnya",
+      },
+      contexts: {
+        coursework: "Kuliah",
+        ukm: "UKM Softdev",
+        personal: "Personal",
       },
     },
     focus: {
-      heading: "Fokus rekayasa",
+      heading: "Ruang lingkup",
       subheading:
-        "Pendekatan yang saya terapkan saat merancang antarmuka, alur build, dan pengujian otomatis.",
+        "Bidang yang dipelajari dan dikerjakan selama menempuh studi Teknik Komputer serta kegiatan pendukung.",
       backgroundHeading: "Latar belakang",
     },
     contact: {
       heading: "Terhubung",
       description:
-        "Semua kode sumber, riwayat perubahan, dan catatan pengujian dapat ditelusuri langsung di GitHub.",
+        "Kode sumber, riwayat perubahan, dan catatan pengujian dapat ditelusuri langsung di GitHub.",
       githubCta: "Kunjungi GitHub",
       copyEmail: "Salin email",
       emailCopied: "Email disalin",
       selectedRepos: "Tautan repositori",
     },
     footer: {
-      builtWith: "Dibangun dengan Next.js 16, Base UI, Tailwind CSS v4, dan Framer Motion.",
       source: "Kode sumber situs",
     },
   },
   en: {
     nav: {
       projects: "Projects",
-      focus: "Focus",
+      focus: "Scope",
       contact: "Contact",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
@@ -166,10 +176,10 @@ export const dictionary: Record<Locale, UiCopy> = {
       primaryLabel: "Primary navigation",
     },
     hero: {
-      eyebrow: "Computer Engineering · PENS",
-      title: "Building web interfaces and repeatable build workflows.",
+      eyebrow: "Computer Engineering · PENS (2025)",
+      title: "An archive of coursework and computer engineering projects.",
       intro:
-        "I am Naufal Abrar Afifi. This site documents the frontend work, Android release automation, and UI experiments built during university coursework and UKM Softdev.",
+        "I am Naufal Abrar Afifi, a Computer Engineering student at PENS (class of 2025). This site collects software, systems, automation, and coursework projects from semester 1 through graduation.",
       primaryCta: "View projects",
       secondaryCta: "GitHub",
       workbenchLabel: "Active project snapshot",
@@ -178,18 +188,17 @@ export const dictionary: Record<Locale, UiCopy> = {
       release: "Latest release",
     },
     projects: {
-      heading: "Selected projects",
+      heading: "Projects",
       subheading:
-        "Three core projects focused on component architecture, automated validation, and readable documentation.",
+        "Projects across student organizations, personal experiments, and Computer Engineering coursework. New entries are added each semester.",
       filters: {
         all: "All",
-        web: "Web",
-        automation: "Automation",
       },
       featuredLabel: "Featured",
       inspect: "Inspect details",
       sourceCode: "Source code",
       latestRelease: "Releases",
+      semesterPrefix: "Semester",
       dialog: {
         close: "Close dialog",
         tabs: {
@@ -200,19 +209,26 @@ export const dictionary: Record<Locale, UiCopy> = {
         problemLabel: "Problem addressed",
         highlightsLabel: "Technical highlights",
         stackLabel: "Stack",
-        roleLabel: "Focus",
+        roleLabel: "Scope",
         yearLabel: "Year",
         categoryLabel: "Category",
       },
       categories: {
-        web: "Web",
-        automation: "Automation",
+        web: "Web & Software",
+        systems: "Systems & Automation",
+        embedded: "Embedded & Hardware",
+        other: "Other Engineering",
+      },
+      contexts: {
+        coursework: "Coursework",
+        ukm: "UKM Softdev",
+        personal: "Personal",
       },
     },
     focus: {
-      heading: "Engineering focus",
+      heading: "Engineering scope",
       subheading:
-        "Practices I apply across interface design, release automation, and automated verification.",
+        "Domains covered throughout Computer Engineering coursework and supporting technical activities.",
       backgroundHeading: "Background",
     },
     contact: {
@@ -225,7 +241,6 @@ export const dictionary: Record<Locale, UiCopy> = {
       selectedRepos: "Repository links",
     },
     footer: {
-      builtWith: "Built with Next.js 16, Base UI, Tailwind CSS v4, and Framer Motion.",
       source: "Site source",
     },
   },

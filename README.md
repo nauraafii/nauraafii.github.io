@@ -1,14 +1,6 @@
 # nauraafii.github.io
 
-Bilingual personal portfolio for Naufal Abrar Afifi (Computer Engineering, PENS), rebuilt with Next.js 16 static export and the UKM Softdev frontend stack.
-
-## Stack
-
-- **Framework:** Next.js 16 (`output: "export"`), React 19, TypeScript
-- **Styling & primitives:** Tailwind CSS v4, Base UI (`@base-ui/react`), CVA, Lucide React
-- **Motion:** Framer Motion v12 (`LazyMotion` + `MotionConfig reducedMotion="user"`)
-- **Typography:** IBM Plex Sans + JetBrains Mono (`next/font/google`)
-- **Deployment:** GitHub Actions → GitHub Pages (`./out`)
+Bilingual personal portfolio and project archive for Naufal Abrar Afifi (Computer Engineering, PENS, class of 2025), covering software, systems, automation, and coursework projects from semester 1 through graduation.
 
 ## Local development
 
@@ -25,14 +17,17 @@ npm run lint
 npm run build
 ```
 
-The static bundle is generated in `out/` with `public/.nojekyll` so GitHub Pages serves `_next/` assets directly.
+The static export is generated in `out/` with `public/.nojekyll` so GitHub Pages serves `_next/` assets directly.
 
 ## Managing content
 
-- `src/data/profile.ts`: Profile details, engineering focus areas, background entries, and optional public email (`email: null` hides the copy-email button).
-- `src/data/projects.ts`: Bilingual project entries, architecture notes, verification checklists, stack badges, and preview configuration.
+- `src/data/profile.ts`: Profile details, engineering scope areas, timeline entries (PENS 2025–Present, UKM Softdev 2026), and optional public email (`email: null` hides the copy-email button).
+- `src/data/projects.ts`: Bilingual project entries. Each project defines:
+  - `category`: `"web"` | `"systems"` | `"embedded"` | `"other"` (filter tabs update automatically from categories in use).
+  - `context`: `"coursework"` | `"ukm"` | `"personal"`.
+  - `semester` (optional): `1`..`8`, displayed alongside the context label when set.
 - `src/data/i18n.ts`: Shared Indonesian (`id`) and English (`en`) UI copy.
-- `public/images/projects/`: Real project screenshots used inside the preview frames.
+- `public/images/projects/`: Real project screenshots used inside preview frames.
 
 ## Deployment
 

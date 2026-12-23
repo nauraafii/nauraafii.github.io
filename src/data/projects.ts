@@ -1,11 +1,22 @@
 import type { Locale } from "./i18n";
 
-export type ProjectCategory = "web" | "automation";
+/**
+ * Schema for adding new projects (from Semester 1 through graduation):
+ * - category: "web" | "systems" | "embedded" | "other"
+ *   Filter tabs in ProjectsSection update automatically from active categories.
+ * - context: "coursework" | "ukm" | "personal"
+ *   Clarifies whether a project came from university classes, UKM Softdev, or personal work.
+ * - semester?: optional number (1..8) shown when present, e.g. "Semester 2 · Kuliah".
+ */
+export type ProjectCategory = "web" | "systems" | "embedded" | "other";
+export type ProjectContext = "coursework" | "ukm" | "personal";
 
 export interface Project {
   slug: string;
   title: string;
   category: ProjectCategory;
+  context: ProjectContext;
+  semester?: number;
   year: string;
   featured?: boolean;
   repoUrl: string;
@@ -31,6 +42,7 @@ export const projects: Project[] = [
     slug: "studora-frontend",
     title: "Studora Frontend",
     category: "web",
+    context: "ukm",
     year: "2026",
     featured: true,
     repoUrl: "https://github.com/nauraafii/studora-frontend",
@@ -44,8 +56,8 @@ export const projects: Project[] = [
       },
     },
     role: {
-      id: "Frontend Prototype & E2E Testing",
-      en: "Frontend Prototype & E2E Testing",
+      id: "Proyek Aplikasi Web (UKM Softdev)",
+      en: "Web Application Prototype (UKM Softdev)",
     },
     summary: {
       id: "Prototipe ruang belajar berbasis web untuk mahasiswa dengan 12 layar dashboard, state lokal, integrasi antarmuka asisten AI, dan dukungan mode gelap/terang.",
@@ -107,14 +119,15 @@ export const projects: Project[] = [
   {
     slug: "ytrvx-module",
     title: "YTRVX Module",
-    category: "automation",
+    category: "systems",
+    context: "personal",
     year: "2026",
     repoUrl: "https://github.com/nauraafii/ytrvx-module",
     releaseUrl: "https://github.com/nauraafii/ytrvx-module/releases/latest",
     previewType: "pipeline",
     role: {
-      id: "Konfigurasi Build, Validasi & Dokumentasi",
-      en: "Build Configuration, Validation & Docs",
+      id: "Automasi Build & Rilis Android",
+      en: "Android Build & Release Automation",
     },
     summary: {
       id: "Fork personal berbasis j-hc/revanced-magisk-module yang mem-pin Morphe Patches dan Desktop CLI dengan validasi rilis ketat serta GitHub Actions yang diperkeras.",
@@ -169,12 +182,13 @@ export const projects: Project[] = [
     slug: "softdev-store",
     title: "Softdev Store",
     category: "web",
+    context: "ukm",
     year: "2026",
     repoUrl: "https://github.com/nauraafii/softdev-store",
     previewType: "tokens",
     role: {
-      id: "Eksplorasi Stack UKM Softdev",
-      en: "UKM Softdev Stack Starter",
+      id: "Latihan Aplikasi Web (UKM Softdev)",
+      en: "Web Storefront Exercise (UKM Softdev)",
     },
     summary: {
       id: "Starter storefront Next.js 16 yang dibangun dengan React 19, Tailwind CSS v4, Base UI, dan validasi payload API sisi klien untuk katalog produk serta keranjang.",
