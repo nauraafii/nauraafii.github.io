@@ -12,7 +12,6 @@ export interface BackgroundEntry {
   period: Record<Locale, string>;
   role: Record<Locale, string>;
   organization: string;
-  detail: Record<Locale, string>;
 }
 
 export const profile = {
@@ -38,6 +37,18 @@ export const focusAreas: FocusArea[] = [
     tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Base UI"],
   },
   {
+    id: "computer-systems",
+    title: {
+      id: "Sistem komputer & perangkat keras",
+      en: "Computer systems & hardware",
+    },
+    description: {
+      id: "Ruang lingkup inti studi Teknik Komputer meliputi arsitektur komputer, pemrograman tingkat rendah, elektronika, dan sistem tertanam. Proyek kuliah terkait akan ditambahkan bertahap.",
+      en: "Core Computer Engineering coursework spanning computer architecture, low-level programming, electronics, and embedded systems. Related semester projects will be added progressively.",
+    },
+    tools: ["Computer Architecture", "System Programming", "Electronics", "Embedded"],
+  },
+  {
     id: "systems-automation",
     title: {
       id: "Sistem, automasi & build",
@@ -48,18 +59,6 @@ export const focusAreas: FocusArea[] = [
       en: "Maintaining repeatable build pipelines, validation scripts, version pinning, and CI/CD workflows for reliable releases.",
     },
     tools: ["Linux", "Bash", "Python", "GitHub Actions", "TOML"],
-  },
-  {
-    id: "computer-systems",
-    title: {
-      id: "Sistem komputer & perangkat keras",
-      en: "Computer systems & hardware",
-    },
-    description: {
-      id: "Ruang lingkup inti studi Teknik Komputer meliputi arsitektur komputer, pemrograman tingkat rendah, elektronika, dan sistem tertanam. Proyek kuliah terkait akan ditambahkan bertahap.",
-      en: "Core Computer Engineering coursework spanning computer architecture, low-level programming, electronics, and embedded systems. Related semester projects will be added progressively.",
-    },
-    tools: ["Arsitektur", "Pemrograman sistem", "Elektronika", "Embedded"],
   },
 ];
 
@@ -75,10 +74,6 @@ export const backgroundEntries: BackgroundEntry[] = [
       en: "Computer Engineering Student",
     },
     organization: "Politeknik Elektronika Negeri Surabaya (PENS)",
-    detail: {
-      id: "Menempuh pendidikan Teknik Komputer sejak 2025. Situs ini menjadi arsip proyek mata kuliah, organisasi, dan eksplorasi mandiri dari semester 1 hingga lulus.",
-      en: "Studying Computer Engineering since 2025. This site archives coursework, organizational work, and independent projects from semester 1 through graduation.",
-    },
   },
   {
     id: "softdev",
@@ -91,9 +86,5 @@ export const backgroundEntries: BackgroundEntry[] = [
       en: "Member — UKM Softdev",
     },
     organization: "Politeknik Elektronika Negeri Surabaya (PENS)",
-    detail: {
-      id: "Mengikuti UKM Softdev pada tahun 2026 untuk mempelajari dan mempraktikkan pengembangan web modern dengan React, Next.js, Tailwind CSS, dan arsitektur komponen.",
-      en: "Participated in UKM Softdev in 2026, practicing modern web development with React, Next.js, Tailwind CSS, and component architecture.",
-    },
   },
 ];

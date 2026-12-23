@@ -71,9 +71,6 @@ export function EngineeringFocusSection() {
                         {entry.organization}
                       </span>
                     </p>
-                    <p className="mt-1 text-sm text-fg-secondary">
-                      {entry.detail[locale]}
-                    </p>
                   </div>
                 </div>
               ))}

@@ -95,9 +95,9 @@ export const dictionary: Record<Locale, UiCopy> = {
     },
     hero: {
       eyebrow: "Teknik Komputer · PENS (2025)",
-      title: "Arsip proyek kuliah dan rekayasa komputer.",
+      title: "Kumpulan proyek kuliah dan Teknik Komputer.",
       intro:
-        "Saya Naufal Abrar Afifi, mahasiswa Teknik Komputer di PENS angkatan 2025. Situs ini menghimpun proyek perangkat lunak, sistem, automasi, dan mata kuliah dari semester 1 hingga lulus.",
+        "Saya Naufal Abrar Afifi, mahasiswa Teknik Komputer di PENS.",
       primaryCta: "Lihat proyek",
       secondaryCta: "GitHub",
       workbenchLabel: "Ringkasan proyek aktif",
@@ -113,7 +113,7 @@ export const dictionary: Record<Locale, UiCopy> = {
         all: "Semua",
       },
       featuredLabel: "Proyek utama",
-      inspect: "Buka rincian",
+      inspect: "Lihat detail",
       sourceCode: "Kode sumber",
       latestRelease: "Rilis",
       semesterPrefix: "Semester",
@@ -135,7 +135,7 @@ export const dictionary: Record<Locale, UiCopy> = {
         web: "Web & Aplikasi",
         systems: "Sistem & Automasi",
         embedded: "Embedded & Hardware",
-        other: "Rekayasa Lainnya",
+        other: "Proyek Lainnya",
       },
       contexts: {
         coursework: "Kuliah",
@@ -146,7 +146,7 @@ export const dictionary: Record<Locale, UiCopy> = {
     focus: {
       heading: "Ruang lingkup",
       subheading:
-        "Bidang yang dipelajari dan dikerjakan selama menempuh studi Teknik Komputer serta kegiatan pendukung.",
+        "Bidang yang dipelajari dan dikerjakan selama kuliah Teknik Komputer dan kegiatan pendukung.",
       backgroundHeading: "Latar belakang",
     },
     contact: {
@@ -179,7 +179,7 @@ export const dictionary: Record<Locale, UiCopy> = {
       eyebrow: "Computer Engineering · PENS (2025)",
       title: "An archive of coursework and computer engineering projects.",
       intro:
-        "I am Naufal Abrar Afifi, a Computer Engineering student at PENS (class of 2025). This site collects software, systems, automation, and coursework projects from semester 1 through graduation.",
+        "I am Naufal Abrar Afifi, a Computer Engineering student at PENS.",
       primaryCta: "View projects",
       secondaryCta: "GitHub",
       workbenchLabel: "Active project snapshot",
