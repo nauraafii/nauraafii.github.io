@@ -1,53 +1,39 @@
-# Naufal Abrar Afifi
+# nauraafii.github.io
 
-Personal portfolio for Naufal Abrar Afifi, a Computer Engineering student at PENS.
-
-The site is available in [Bahasa Indonesia](https://nauraafii.github.io/) and [English](https://nauraafii.github.io/en/).
+Bilingual personal portfolio for Naufal Abrar Afifi (Computer Engineering, PENS), rebuilt with Next.js 16 static export and the UKM Softdev frontend stack.
 
 ## Stack
 
-- [Hugo](https://gohugo.io/)
-- [Blowfish](https://blowfish.page/) theme
-- GitHub Pages and GitHub Actions
+- **Framework:** Next.js 16 (`output: "export"`), React 19, TypeScript
+- **Styling & primitives:** Tailwind CSS v4, Base UI (`@base-ui/react`), CVA, Lucide React
+- **Motion:** Framer Motion v12 (`LazyMotion` + `MotionConfig reducedMotion="user"`)
+- **Typography:** IBM Plex Sans + JetBrains Mono (`next/font/google`)
+- **Deployment:** GitHub Actions → GitHub Pages (`./out`)
 
-## Run locally
+## Local development
 
-Install Git and Hugo Extended **0.155.3**, the version used by the [deployment workflow](.github/workflows/hugo.yaml). Check your installation with `hugo version`.
+```bash
+npm install
+npm run dev
+```
 
-1. Clone this repository with its submodule:
+## Verification and static build
 
-   ```powershell
-   git clone --recurse-submodules https://github.com/nauraafii/nauraafii.github.io.git
-   cd nauraafii.github.io
-   ```
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-2. Run the local server from the repository directory:
+The static bundle is generated in `out/` with `public/.nojekyll` so GitHub Pages serves `_next/` assets directly.
 
-   ```powershell
-   hugo server
-   ```
+## Managing content
 
-Open the local address shown by Hugo. Changes pushed to `main` are deployed through GitHub Actions.
+- `src/data/profile.ts`: Profile details, engineering focus areas, background entries, and optional public email (`email: null` hides the copy-email button).
+- `src/data/projects.ts`: Bilingual project entries, architecture notes, verification checklists, stack badges, and preview configuration.
+- `src/data/i18n.ts`: Shared Indonesian (`id`) and English (`en`) UI copy.
+- `public/images/projects/`: Real project screenshots used inside the preview frames.
 
-If you already cloned without the theme, run `git submodule update --init --recursive` from the repository directory.
+## Deployment
 
-## Where to edit
-
-| File or directory | Purpose |
-| --- | --- |
-| [`layouts/partials/home/custom.html`](layouts/partials/home/custom.html) | Homepage layout and project descriptions in both languages. |
-| [`static/css/home.css`](static/css/home.css) | Custom homepage styling and responsive layout. |
-| [`content/`](content/) | Homepage titles, descriptions, and introduction (`intro`) for each language. |
-| [`config/_default/`](config/_default/) | Site settings, author details, menus, and language settings. |
-| [`i18n/`](i18n/) | Translation overrides for theme labels. |
-| [`themes/`](themes/) | Blowfish theme submodule. Put site customizations in this repository's layouts and CSS. |
-
-When updating a project description, update both language versions in `custom.html`. Keep the author details and page descriptions consistent with the visible content.
-
-## Check before publishing
-
-For a quick text update, edit `intro` in `content/_index.en.md` and `content/_index.id.md`. Keep the surrounding quotes. Edit navigation labels and destinations in `config/_default/menus.en.toml` and `menus.id.toml`. The `#projects` destination points to the project list on the homepage.
-
-- Preview `/` and `/en/` with `hugo server`.
-- Check navigation, links, theme switching, and accessibility controls on a narrow and wide screen.
-- Run `hugo --minify`, matching the build command used for deployment.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which runs `typecheck`, `lint`, and `build` before publishing `out/` to GitHub Pages.
