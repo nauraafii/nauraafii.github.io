@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
 const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -12,15 +19,45 @@ const ibmPlexSans = IBM_Plex_Sans({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Naufal Abrar Afifi — Teknik Komputer PENS",
+  metadataBase: new URL("https://nauraafii.github.io"),
+  title: {
+    default: "Naufal Abrar Afifi — Computer Engineering Portfolio",
+    template: "%s — Naufal Abrar Afifi",
+  },
   description:
-    "Arsip dan portofolio proyek Teknik Komputer PENS oleh Naufal Abrar Afifi, mencakup perangkat lunak, sistem, automasi, dan proyek kuliah.",
+    "Engineering portfolio and project archive by Naufal Abrar Afifi (Computer Engineering, PENS, class of 2025), covering software, systems, automation, and university coursework.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://nauraafii.github.io/",
+    siteName: "Naufal Abrar Afifi",
+    title: "Naufal Abrar Afifi — Computer Engineering Portfolio",
+    description:
+      "Project archive across software, systems, automation, and Computer Engineering coursework at PENS.",
+    images: [
+      {
+        url: "/images/projects/studora-dark.webp",
+        width: 1440,
+        height: 900,
+        alt: "Naufal Abrar Afifi portfolio preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Naufal Abrar Afifi — Computer Engineering Portfolio",
+    description:
+      "Project archive across software, systems, automation, and Computer Engineering coursework at PENS.",
+    images: ["/images/projects/studora-dark.webp"],
+  },
 };
 
 const themeInitScript = `
@@ -48,7 +85,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-theme="dark"
-      className={`${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
+      className={`${newsreader.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -57,7 +94,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-bg text-fg-primary font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[10px] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[8px] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
         >
           Skip to content
         </a>

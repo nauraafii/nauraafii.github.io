@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import Link from "next/link";
+import { m, useReducedMotion } from "framer-motion";
+import { ArrowDownRight, ArrowRight, Github } from "lucide-react";
 import { usePreferences } from "@/components/providers/AppProviders";
-import { PORTFOLIO_EASE } from "@/components/layout/Reveal";
-import { Badge } from "@/components/ui/badge";
+import { EDITORIAL_EASE } from "@/components/motion/MotionPrimitives";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ProjectVisualPreview } from "@/components/sections/ProjectPreviews";
 import { profile } from "@/data/profile";
@@ -17,50 +16,81 @@ interface HeroSectionProps {
 
 export function HeroSection({ onInspectProject }: HeroSectionProps) {
   const { locale, copy } = usePreferences();
-  const [activeSlug, setActiveSlug] = useState(projects[0].slug);
-  const activeProject =
-    projects.find((item) => item.slug === activeSlug) ?? projects[0];
+  const prefersReducedMotion = useReducedMotion();
+  const flagship = projects.find((item) => item.featured) ?? projects[0];
 
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="py-14 sm:py-20 lg:py-24"
+      className="flex items-center py-12 sm:py-16 lg:min-h-[calc(100svh-4rem)] lg:py-20"
     >
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
-        <m.div
-          className="lg:col-span-6"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.36, ease: PORTFOLIO_EASE }}
-        >
-          <p className="inline-flex items-center gap-2 font-mono text-xs text-fg-muted">
-            <span
-              aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-accent"
-            />
-            <span>{copy.hero.eyebrow}</span>
-          </p>
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8">
+        <div className="lg:col-span-6">
+          <m.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+            className="font-mono text-xs tracking-[0.01em] text-fg-muted tabular-nums"
+          >
+            {copy.hero.eyebrow}
+          </m.p>
+
+          <m.div
+            aria-hidden="true"
+            initial={prefersReducedMotion ? false : { scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.48, delay: 0.08, ease: EDITORIAL_EASE }}
+            className="mt-4 h-px w-full origin-left bg-border-strong"
+          />
 
           <h1
             id="hero-title"
-            className="mt-4 max-w-[18ch] text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-fg-primary sm:text-5xl"
+            className="mt-6 font-serif text-4xl font-normal leading-[1.06] tracking-[-0.028em] text-balance text-fg-primary sm:text-5xl lg:text-[3.35rem]"
           >
-            {copy.hero.title}
+            {copy.hero.headlineLines.map((line, index) => (
+              <span key={line} className="block overflow-hidden pb-1">
+                <m.span
+                  className="block"
+                  initial={
+                    prefersReducedMotion ? false : { y: "105%", opacity: 0.01 }
+                  }
+                  animate={{ y: "0%", opacity: 1 }}
+                  transition={{
+                    duration: 0.44,
+                    delay: 0.1 + index * 0.06,
+                    ease: EDITORIAL_EASE,
+                  }}
+                >
+                  {line}
+                  {index < copy.hero.headlineLines.length - 1 ? " " : ""}
+                </m.span>
+              </span>
+            ))}
           </h1>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-fg-secondary">
+          <m.p
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.32, ease: EDITORIAL_EASE }}
+            className="mt-5 max-w-lg text-[15px] leading-[1.65] text-pretty text-fg-secondary sm:text-base"
+          >
             {copy.hero.intro}
-          </p>
+          </m.p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.4, ease: EDITORIAL_EASE }}
+            className="mt-8 flex flex-wrap items-center gap-3"
+          >
             <a
               href="#projects"
-              className={buttonVariants({ variant: "primary" })}
+              className={`${buttonVariants({ variant: "primary" })} group`}
             >
               <span>{copy.hero.primaryCta}</span>
               <ArrowDownRight
-                className="h-4 w-4"
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
                 strokeWidth={1.5}
                 aria-hidden="true"
               />
@@ -75,122 +105,75 @@ export function HeroSection({ onInspectProject }: HeroSectionProps) {
               <Github className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               <span>{copy.hero.secondaryCta}</span>
             </a>
-          </div>
-        </m.div>
+          </m.div>
+        </div>
 
-        <m.div
-          className="lg:col-span-6"
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.06, ease: PORTFOLIO_EASE }}
-        >
-          <div className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-              <span className="font-mono text-xs text-fg-muted">
-                {copy.hero.workbenchLabel}
-              </span>
-              <span className="font-mono text-xs text-fg-muted tabular-nums">
-                {activeProject.metaTag}
-              </span>
-            </div>
-
-            <div
-              role="tablist"
-              aria-label={copy.hero.workbenchLabel}
-              className="grid grid-cols-3 gap-1 rounded-xl border border-border bg-bg p-1"
+        <div className="lg:col-span-6">
+          <m.figure
+            initial={
+              prefersReducedMotion
+                ? false
+                : {
+                    opacity: 0,
+                    clipPath: "inset(0 0 18% 0 round 16px)",
+                    scale: 1.04,
+                  }
+            }
+            animate={{
+              opacity: 1,
+              clipPath: "inset(0 0 0% 0 round 16px)",
+              scale: 1,
+            }}
+            transition={{ duration: 0.56, delay: 0.14, ease: EDITORIAL_EASE }}
+            className="group rounded-[16px] border border-border bg-surface p-2 transition-colors duration-150 hover:border-border-strong"
+          >
+            <Link
+              href={`/projects/${flagship.slug}/`}
+              className="block rounded-[8px]"
+              aria-label={`${flagship.title} — ${copy.hero.readCaseStudy}`}
             >
-              {projects.map((item) => {
-                const isActive = item.slug === activeProject.slug;
-                return (
-                  <button
-                    key={item.slug}
-                    role="tab"
-                    type="button"
-                    aria-selected={isActive}
-                    onClick={() => setActiveSlug(item.slug)}
-                    className="relative min-h-10 cursor-pointer truncate rounded-[8px] px-2 text-xs font-medium transition-colors"
-                  >
-                    {isActive && (
-                      <m.span
-                        layoutId="hero-workbench-pill"
-                        transition={{ duration: 0.24, ease: PORTFOLIO_EASE }}
-                        className="absolute inset-0 rounded-[8px] border border-border-strong bg-surface-raised"
-                      />
-                    )}
-                    <span
-                      className={
-                        isActive
-                          ? "relative z-10 text-fg-primary"
-                          : "relative z-10 text-fg-muted hover:text-fg-secondary"
-                      }
-                    >
-                      {item.title.split(" ")[0]}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+              <ProjectVisualPreview
+                project={flagship}
+                locale={locale}
+                priority
+                zoomOnHover
+              />
+            </Link>
 
-            <div className="mt-4">
-              <AnimatePresence mode="wait">
-                <m.div
-                  key={activeProject.slug}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.2, ease: PORTFOLIO_EASE }}
+            <figcaption className="flex flex-wrap items-center justify-between gap-3 px-2 pt-3 pb-1.5">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-fg-muted tabular-nums">
+                  {flagship.index} · {copy.hero.flagshipLabel} · {flagship.year}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-medium text-fg-primary">
+                  {flagship.title}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => onInspectProject(flagship)}
+                  className="min-h-10"
                 >
-                  <ProjectVisualPreview
-                    project={activeProject}
-                    locale={locale}
-                    compact
+                  {copy.hero.quickInspect}
+                </Button>
+                <Link
+                  href={`/projects/${flagship.slug}/`}
+                  className="group/link inline-flex min-h-10 items-center gap-1.5 rounded-[8px] border border-border bg-bg px-3 text-xs font-medium text-fg-primary transition-colors duration-150 hover:border-border-strong hover:bg-surface-raised"
+                >
+                  <span>{copy.hero.readCaseStudy}</span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 transition-transform duration-150 group-hover/link:translate-x-0.5"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
                   />
-
-                  <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {activeProject.stack.slice(0, 3).map((tech) => (
-                        <Badge key={tech}>{tech}</Badge>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => onInspectProject(activeProject)}
-                        className="min-h-10 text-fg-primary"
-                      >
-                        <span>{copy.hero.inspectProject}</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      </Button>
-                      <a
-                        href={activeProject.releaseUrl ?? activeProject.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={
-                          activeProject.releaseUrl
-                            ? copy.hero.release
-                            : copy.hero.repository
-                        }
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-border bg-bg text-fg-secondary transition-colors hover:border-border-strong hover:text-fg-primary"
-                      >
-                        <ArrowUpRight
-                          className="h-4 w-4"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </div>
-                  </div>
-                </m.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </m.div>
+                </Link>
+              </div>
+            </figcaption>
+          </m.figure>
+        </div>
       </div>
     </section>
   );

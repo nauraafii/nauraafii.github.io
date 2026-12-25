@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { usePreferences } from "@/components/providers/AppProviders";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
   DialogContent,
@@ -43,20 +43,19 @@ export function ProjectDetailDialog({
       {project && (
         <DialogContent closeLabel={copy.projects.dialog.close}>
           <div className="p-6 sm:p-8">
-            <div className="pr-12">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge>{copy.projects.categories[project.category]}</Badge>
-                <Badge>
-                  {project.semester
-                    ? `${copy.projects.semesterPrefix} ${project.semester} · ${copy.projects.contexts[project.context]}`
-                    : copy.projects.contexts[project.context]}
-                </Badge>
-                <Badge>{project.year}</Badge>
-                <span className="font-mono text-xs text-fg-muted">
-                  {project.metaTag}
-                </span>
-              </div>
-              <DialogTitle className="mt-3">{project.title}</DialogTitle>
+            <div className="pr-14">
+              <p className="font-mono text-xs tracking-[0.01em] text-fg-muted tabular-nums">
+                <span className="text-accent-ink">{project.index}</span>
+                {" · "}
+                {copy.projects.categories[project.category]}
+                {" · "}
+                {project.semester
+                  ? `${copy.projects.semesterFull} ${project.semester} · ${copy.projects.contexts[project.context]}`
+                  : copy.projects.contexts[project.context]}
+                {" · "}
+                {project.year}
+              </p>
+              <DialogTitle className="mt-2.5">{project.title}</DialogTitle>
               <DialogDescription className="mt-2">
                 {project.summary[locale]}
               </DialogDescription>
@@ -113,16 +112,24 @@ export function ProjectDetailDialog({
                     <p className="mt-1 text-sm text-fg-primary">
                       {project.role[locale]}
                     </p>
+                    {project.course && (
+                      <div className="mt-3">
+                        <p className="font-mono text-xs text-fg-muted">
+                          {copy.projects.dialog.courseLabel}
+                        </p>
+                        <p className="mt-1 text-sm text-fg-primary">
+                          {project.course[locale]}
+                        </p>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <p className="font-mono text-xs text-fg-muted">
                       {copy.projects.dialog.stackLabel}
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {project.stack.map((item) => (
-                        <Badge key={item}>{item}</Badge>
-                      ))}
-                    </div>
+                    <p className="mt-1.5 font-mono text-xs leading-relaxed text-fg-secondary">
+                      {project.stack.join(" · ")}
+                    </p>
                   </div>
                 </div>
               </TabsPanel>
@@ -163,25 +170,63 @@ export function ProjectDetailDialog({
               </TabsPanel>
             </TabsRoot>
 
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-5">
+            <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+              <Link
+                href={`/projects/${project.slug}/`}
+                onClick={() => handleOpenChange(false)}
+                className={`${buttonVariants({ variant: "primary" })} group`}
+              >
+                <span>{copy.projects.dialog.fullCaseStudy}</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </Link>
+
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={buttonVariants({ variant: "primary" })}
+                className={buttonVariants({ variant: "secondary" })}
               >
                 <span>{copy.projects.sourceCode}</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight
+                  className="h-4 w-4"
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
               </a>
+
               {project.releaseUrl && (
                 <a
                   href={project.releaseUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={buttonVariants({ variant: "secondary" })}
+                  className={buttonVariants({ variant: "ghost" })}
                 >
                   <span>{copy.projects.latestRelease}</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ArrowUpRight
+                    className="h-4 w-4"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </a>
+              )}
+
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonVariants({ variant: "ghost" })}
+                >
+                  <span>{copy.projects.liveDemo}</span>
+                  <ArrowUpRight
+                    className="h-4 w-4"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
                 </a>
               )}
             </div>

@@ -1,38 +1,29 @@
-"use client";
+import { PortfolioShell } from "@/components/PortfolioShell";
+import { profile } from "@/data/profile";
 
-import { useState } from "react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { EngineeringFocusSection } from "@/components/sections/EngineeringFocusSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import type { Project } from "@/data/projects";
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.handle,
+  url: profile.siteUrl,
+  sameAs: [profile.githubUrl, ...profile.socials.map((s) => s.href)],
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "Politeknik Elektronika Negeri Surabaya (PENS)",
+  },
+  description:
+    "Computer Engineering student at PENS (class of 2025) building software, systems, automation, and university engineering projects.",
+};
 
 export default function HomePage() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-
-  const handleInspectProject = (project: Project) => {
-    setSelectedProject(project);
-    setDialogOpen(true);
-  };
-
   return (
-    <div className="flex min-h-screen flex-col">
-      <SiteHeader />
-      <main id="main-content" className="flex-1">
-        <HeroSection onInspectProject={handleInspectProject} />
-        <ProjectsSection
-          selectedProject={selectedProject}
-          dialogOpen={dialogOpen}
-          onSelectProject={handleInspectProject}
-          onDialogOpenChange={setDialogOpen}
-        />
-        <EngineeringFocusSection />
-        <ContactSection />
-      </main>
-      <SiteFooter />
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+      <PortfolioShell />
+    </>
   );
 }

@@ -3,52 +3,45 @@ export type Locale = "id" | "en";
 export interface UiCopy {
   nav: {
     projects: string;
-    focus: string;
+    about: string;
     contact: string;
     openMenu: string;
     closeMenu: string;
-    toggleTheme: string;
     switchToLight: string;
     switchToDark: string;
     switchLocale: string;
     primaryLabel: string;
+    homeLabel: string;
   };
   hero: {
     eyebrow: string;
-    title: string;
+    headlineLines: [string, string, string];
     intro: string;
     primaryCta: string;
     secondaryCta: string;
-    workbenchLabel: string;
-    inspectProject: string;
-    repository: string;
-    release: string;
+    flagshipLabel: string;
+    readCaseStudy: string;
+    quickInspect: string;
   };
   projects: {
-    heading: string;
-    subheading: string;
-    filters: {
-      all: string;
-    };
-    featuredLabel: string;
-    inspect: string;
+    selectedHeading: string;
+    selectedSubheading: string;
+    archiveHeading: string;
+    archiveSubheading: string;
+    domainFilterLabel: string;
+    originFilterLabel: string;
+    allFilter: string;
+    emptyTitle: string;
+    emptyDescription: string;
+    resetFilters: string;
+    previewLabel: string;
+    readCaseStudy: string;
+    quickInspect: string;
     sourceCode: string;
     latestRelease: string;
-    semesterPrefix: string;
-    dialog: {
-      close: string;
-      tabs: {
-        overview: string;
-        architecture: string;
-        verification: string;
-      };
-      problemLabel: string;
-      highlightsLabel: string;
-      stackLabel: string;
-      roleLabel: string;
-      yearLabel: string;
-      categoryLabel: string;
-    };
+    liveDemo: string;
+    semesterShort: string;
+    semesterFull: string;
     categories: {
       web: string;
       systems: string;
@@ -60,11 +53,35 @@ export interface UiCopy {
       ukm: string;
       personal: string;
     };
+    dialog: {
+      close: string;
+      fullCaseStudy: string;
+      tabs: {
+        overview: string;
+        architecture: string;
+        verification: string;
+      };
+      problemLabel: string;
+      outcomesLabel: string;
+      stackLabel: string;
+      roleLabel: string;
+      courseLabel: string;
+    };
+    caseStudy: {
+      backToProjects: string;
+      overviewHeading: string;
+      problemHeading: string;
+      architectureHeading: string;
+      verificationHeading: string;
+      stackHeading: string;
+      previousProject: string;
+      nextProject: string;
+    };
   };
-  focus: {
+  about: {
     heading: string;
     subheading: string;
-    backgroundHeading: string;
+    timelineHeading: string;
   };
   contact: {
     heading: string;
@@ -72,7 +89,6 @@ export interface UiCopy {
     githubCta: string;
     copyEmail: string;
     emailCopied: string;
-    selectedRepos: string;
   };
   footer: {
     source: string;
@@ -83,80 +99,102 @@ export const dictionary: Record<Locale, UiCopy> = {
   id: {
     nav: {
       projects: "Proyek",
-      focus: "Ruang lingkup",
+      about: "Tentang",
       contact: "Kontak",
       openMenu: "Buka menu navigasi",
       closeMenu: "Tutup menu navigasi",
-      toggleTheme: "Ubah tema",
       switchToLight: "Ganti ke mode terang",
       switchToDark: "Ganti ke mode gelap",
-      switchLocale: "Ganti bahasa",
+      switchLocale: "Pilih bahasa",
       primaryLabel: "Navigasi utama",
+      homeLabel: "Kembali ke beranda",
     },
     hero: {
-      eyebrow: "Teknik Komputer · PENS (2025)",
-      title: "Kumpulan proyek kuliah dan Teknik Komputer.",
+      eyebrow: "Teknik Komputer · PENS",
+      headlineLines: [
+        "Naufal Abrar Afifi",
+        "membangun sistem,",
+        "web & proyek kuliah",
+      ],
       intro:
-        "Saya Naufal Abrar Afifi, mahasiswa Teknik Komputer di PENS.",
-      primaryCta: "Lihat proyek",
+        "Mahasiswa Teknik Komputer PENS angkatan 2025. Mengarsipkan karya pribadi, proyek UKM Softdev, dan tugas kuliah di bidang perangkat lunak, automasi, serta sistem komputer.",
+      primaryCta: "Jelajahi proyek",
       secondaryCta: "GitHub",
-      workbenchLabel: "Ringkasan proyek aktif",
-      inspectProject: "Lihat detail",
-      repository: "Repositori",
-      release: "Rilis terbaru",
+      flagshipLabel: "Sorotan utama",
+      readCaseStudy: "Baca studi kasus",
+      quickInspect: "Pratinjau cepat",
     },
     projects: {
-      heading: "Proyek",
-      subheading:
-        "Daftar proyek dari kegiatan UKM, eksplorasi personal, dan tugas kuliah Teknik Komputer. Proyek baru ditambahkan secara bertahap setiap semester.",
-      filters: {
-        all: "Semua",
-      },
-      featuredLabel: "Proyek utama",
-      inspect: "Lihat detail",
+      selectedHeading: "Karya pilihan",
+      selectedSubheading:
+        "Proyek utama dengan dokumentasi arsitektur, keputusan teknis, dan verifikasi lengkap.",
+      archiveHeading: "Arsip proyek",
+      archiveSubheading:
+        "Indeks seluruh proyek kuliah, organisasi, dan eksplorasi mandiri yang terus bertambah setiap semester.",
+      domainFilterLabel: "Bidang",
+      originFilterLabel: "Asal",
+      allFilter: "Semua",
+      emptyTitle: "Belum ada proyek untuk kombinasi filter ini",
+      emptyDescription:
+        "Ubah filter bidang atau asal untuk melihat entri lain di arsip.",
+      resetFilters: "Reset filter",
+      previewLabel: "Pratinjau arsip",
+      readCaseStudy: "Studi kasus",
+      quickInspect: "Inspeksi cepat",
       sourceCode: "Kode sumber",
-      latestRelease: "Rilis",
-      semesterPrefix: "Semester",
+      latestRelease: "Rilis terbaru",
+      liveDemo: "Demo langsung",
+      semesterShort: "Smt",
+      semesterFull: "Semester",
+      categories: {
+        web: "Web & Perangkat Lunak",
+        systems: "Sistem & Automasi",
+        embedded: "Embedded & Perangkat Keras",
+        other: "Lainnya",
+      },
+      contexts: {
+        coursework: "Kuliah",
+        ukm: "UKM Softdev",
+        personal: "Pribadi",
+      },
       dialog: {
         close: "Tutup dialog",
+        fullCaseStudy: "Buka halaman penuh",
         tabs: {
           overview: "Ringkasan",
           architecture: "Arsitektur",
           verification: "Verifikasi",
         },
-        problemLabel: "Masalah yang diselesaikan",
-        highlightsLabel: "Poin teknis",
-        stackLabel: "Teknologi",
-        roleLabel: "Lingkup kerja",
-        yearLabel: "Tahun",
-        categoryLabel: "Kategori",
+        problemLabel: "Konteks masalah",
+        outcomesLabel: "Hasil teknis",
+        stackLabel: "Stack teknologi",
+        roleLabel: "Peran",
+        courseLabel: "Mata kuliah",
       },
-      categories: {
-        web: "Web & Aplikasi",
-        systems: "Sistem & Automasi",
-        embedded: "Embedded & Hardware",
-        other: "Proyek Lainnya",
-      },
-      contexts: {
-        coursework: "Kuliah",
-        ukm: "UKM Softdev",
-        personal: "Personal",
+      caseStudy: {
+        backToProjects: "Kembali ke daftar proyek",
+        overviewHeading: "Ringkasan",
+        problemHeading: "Konteks masalah",
+        architectureHeading: "Arsitektur & keputusan teknis",
+        verificationHeading: "Verifikasi & pengujian",
+        stackHeading: "Stack & spesifikasi",
+        previousProject: "Proyek sebelumnya",
+        nextProject: "Proyek berikutnya",
       },
     },
-    focus: {
-      heading: "Ruang lingkup",
+    about: {
+      heading: "Fokus teknis",
       subheading:
-        "Bidang yang dipelajari dan dikerjakan selama kuliah Teknik Komputer dan kegiatan pendukung.",
-      backgroundHeading: "Latar belakang",
+        "Disiplin utama yang dikerjakan di bangku kuliah Teknik Komputer dan proyek teknis.",
+      timelineHeading: "Linimasa",
     },
     contact: {
-      heading: "Terhubung",
+      heading: "Kontak & repositori",
       description:
-        "Kode sumber, riwayat perubahan, dan catatan pengujian dapat ditelusuri langsung di GitHub.",
-      githubCta: "Kunjungi GitHub",
+        "Seluruh kode sumber, riwayat commit, dan catatan rilis tersedia terbuka di GitHub.",
+      githubCta: "Buka GitHub",
       copyEmail: "Salin email",
       emailCopied: "Email disalin",
-      selectedRepos: "Tautan repositori",
     },
     footer: {
       source: "Kode sumber situs",
@@ -165,80 +203,102 @@ export const dictionary: Record<Locale, UiCopy> = {
   en: {
     nav: {
       projects: "Projects",
-      focus: "Scope",
+      about: "About",
       contact: "Contact",
       openMenu: "Open navigation menu",
       closeMenu: "Close navigation menu",
-      toggleTheme: "Toggle theme",
       switchToLight: "Switch to light mode",
       switchToDark: "Switch to dark mode",
-      switchLocale: "Switch language",
+      switchLocale: "Select language",
       primaryLabel: "Primary navigation",
+      homeLabel: "Back to home",
     },
     hero: {
-      eyebrow: "Computer Engineering · PENS (2025)",
-      title: "An archive of coursework and computer engineering projects.",
+      eyebrow: "Computer Engineering · PENS",
+      headlineLines: [
+        "Naufal Abrar Afifi",
+        "engineering software,",
+        "systems & coursework",
+      ],
       intro:
-        "I am Naufal Abrar Afifi, a Computer Engineering student at PENS.",
-      primaryCta: "View projects",
+        "Computer Engineering student at PENS, class of 2025. An evolving archive of personal builds, UKM Softdev projects, and university work across software, automation, and computer systems.",
+      primaryCta: "Explore projects",
       secondaryCta: "GitHub",
-      workbenchLabel: "Active project snapshot",
-      inspectProject: "Inspect project",
-      repository: "Repository",
-      release: "Latest release",
+      flagshipLabel: "Featured work",
+      readCaseStudy: "Read case study",
+      quickInspect: "Quick inspect",
     },
     projects: {
-      heading: "Projects",
-      subheading:
-        "Projects across student organizations, personal experiments, and Computer Engineering coursework. New entries are added each semester.",
-      filters: {
-        all: "All",
-      },
-      featuredLabel: "Featured",
-      inspect: "Inspect details",
-      sourceCode: "Source code",
-      latestRelease: "Releases",
-      semesterPrefix: "Semester",
-      dialog: {
-        close: "Close dialog",
-        tabs: {
-          overview: "Overview",
-          architecture: "Architecture",
-          verification: "Verification",
-        },
-        problemLabel: "Problem addressed",
-        highlightsLabel: "Technical highlights",
-        stackLabel: "Stack",
-        roleLabel: "Scope",
-        yearLabel: "Year",
-        categoryLabel: "Category",
-      },
+      selectedHeading: "Selected work",
+      selectedSubheading:
+        "Curated projects documented through architecture decisions, trade-offs, and verification checks.",
+      archiveHeading: "Project archive",
+      archiveSubheading:
+        "Filterable index of coursework, organization, and personal engineering builds across semesters.",
+      domainFilterLabel: "Domain",
+      originFilterLabel: "Origin",
+      allFilter: "All",
+      emptyTitle: "No projects match this filter combination",
+      emptyDescription:
+        "Adjust the domain or origin filter to browse other entries in the archive.",
+      resetFilters: "Reset filters",
+      previewLabel: "Archive specimen",
+      readCaseStudy: "Case study",
+      quickInspect: "Quick inspect",
+      sourceCode: "Source",
+      latestRelease: "Release",
+      liveDemo: "Live demo",
+      semesterShort: "Smt",
+      semesterFull: "Semester",
       categories: {
         web: "Web & Software",
         systems: "Systems & Automation",
         embedded: "Embedded & Hardware",
-        other: "Other Engineering",
+        other: "Other",
       },
       contexts: {
         coursework: "Coursework",
         ukm: "UKM Softdev",
         personal: "Personal",
       },
+      dialog: {
+        close: "Close dialog",
+        fullCaseStudy: "Open full case study",
+        tabs: {
+          overview: "Overview",
+          architecture: "Architecture",
+          verification: "Verification",
+        },
+        problemLabel: "Problem context",
+        outcomesLabel: "Key outcomes",
+        stackLabel: "Technology stack",
+        roleLabel: "Scope",
+        courseLabel: "Course",
+      },
+      caseStudy: {
+        backToProjects: "Back to projects",
+        overviewHeading: "Overview",
+        problemHeading: "Problem context",
+        architectureHeading: "Architecture & technical decisions",
+        verificationHeading: "Verification & quality checks",
+        stackHeading: "Stack & specifications",
+        previousProject: "Previous project",
+        nextProject: "Next project",
+      },
     },
-    focus: {
-      heading: "Engineering scope",
+    about: {
+      heading: "Technical focus",
       subheading:
-        "Domains covered throughout Computer Engineering coursework and supporting technical activities.",
-      backgroundHeading: "Background",
+        "Core engineering areas practiced across Computer Engineering coursework and independent builds.",
+      timelineHeading: "Timeline",
     },
     contact: {
-      heading: "Get in touch",
+      heading: "Contact & source",
       description:
-        "Source code, commit history, and verification notes are available directly on GitHub.",
-      githubCta: "Visit GitHub",
+        "All source code, commit history, and release verification logs are published openly on GitHub.",
+      githubCta: "Open GitHub",
       copyEmail: "Copy email",
       emailCopied: "Email copied",
-      selectedRepos: "Repository links",
     },
     footer: {
       source: "Site source",

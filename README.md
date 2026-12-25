@@ -1,6 +1,6 @@
 # nauraafii.github.io
 
-Bilingual personal portfolio and project archive for Naufal Abrar Afifi (Computer Engineering, PENS, class of 2025), covering software, systems, automation, and coursework projects from semester 1 through graduation.
+Bilingual Computer Engineering portfolio and scalable project archive for Naufal Abrar Afifi (PENS, class of 2025).
 
 ## Local development
 
@@ -17,17 +17,29 @@ npm run lint
 npm run build
 ```
 
-The static export is generated in `out/` with `public/.nojekyll` so GitHub Pages serves `_next/` assets directly.
+The static bundle exports into `out/` (including static case-study routes at `out/projects/<slug>/index.html` and `public/.nojekyll` so GitHub Pages serves `_next/` assets).
 
-## Managing content
+## Adding a new project
 
-- `src/data/profile.ts`: Profile details, engineering scope areas, timeline entries (PENS 2025–Present, UKM Softdev 2026), and optional public email (`email: null` hides the copy-email button).
-- `src/data/projects.ts`: Bilingual project entries. Each project defines:
-  - `category`: `"web"` | `"systems"` | `"embedded"` | `"other"` (filter tabs update automatically from categories in use).
-  - `context`: `"coursework"` | `"ukm"` | `"personal"`.
-  - `semester` (optional): `1`..`8`, displayed alongside the context label when set.
+Append one object to `projects` in `src/data/projects.ts` (and optionally place an optimized WebP image in `public/images/projects/`). No component edits are required — domain filters, archive rows, hover previews, quick-inspect modals, and static `/projects/[slug]/` routes update automatically.
+
+Supported `Project` fields:
+- `category`: `"web"` | `"systems"` | `"embedded"` | `"other"`
+- `context`: `"coursework"` | `"ukm"` | `"personal"`
+- `semester` (optional): `1`–`8`, rendered with the origin label
+- `course` (optional): localized course title for PENS classes
+- `featured` (optional): promotes the entry into the Selected Work showcase
+- `liveUrl` / `releaseUrl` (optional): direct deployment or release links
+- `media`:
+  - `type: "themed-image"` (paired `dark` + `light` assets with explicit `width`/`height`)
+  - `type: "image"` (single image, photo, or schematic with explicit `width`/`height`)
+  - `type: "spec"` (`kind: "pipeline" | "architecture" | "metrics"` with `rows`)
+
+## Content files
+
+- `src/data/projects.ts`: Project catalog, media specs, and bilingual case-study copy.
+- `src/data/profile.ts`: Profile metadata, technical focus areas, timeline (`2025 — Present` CE PENS, `2026` UKM Softdev), and optional `email` / `socials`.
 - `src/data/i18n.ts`: Shared Indonesian (`id`) and English (`en`) UI copy.
-- `public/images/projects/`: Real project screenshots used inside preview frames.
 
 ## Deployment
 

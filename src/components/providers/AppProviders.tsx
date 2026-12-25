@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
+import { domMax, LazyMotion, MotionConfig } from "framer-motion";
 import { dictionary, type Locale, type UiCopy } from "@/data/i18n";
 
 export type Theme = "dark" | "light";
@@ -89,13 +89,29 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     const next: Theme = getThemeSnapshot() === "dark" ? "light" : "dark";
-    try {
-      window.localStorage.setItem("theme", next);
-    } catch {
-      // Ignore storage write errors.
+
+    const applyTheme = () => {
+      try {
+        window.localStorage.setItem("theme", next);
+      } catch {
+        // Ignore storage write errors.
+      }
+      document.documentElement.dataset.theme = next;
+      notify();
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => unknown;
+    };
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (typeof doc.startViewTransition === "function" && !prefersReducedMotion) {
+      doc.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
     }
-    document.documentElement.dataset.theme = next;
-    notify();
   }, []);
 
   const setLocale = useCallback((next: Locale) => {
@@ -121,7 +137,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <AppPreferencesContext.Provider value={value}>
-      <LazyMotion features={domAnimation}>
+      <LazyMotion features={domMax}>
         <MotionConfig reducedMotion="user">{children}</MotionConfig>
       </LazyMotion>
     </AppPreferencesContext.Provider>

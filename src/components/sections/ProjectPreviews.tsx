@@ -1,139 +1,225 @@
 "use client";
 
-import { CheckCircle2, ShieldCheck, Terminal } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { useRef } from "react";
+import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { Activity, CheckCircle2, Layers, Terminal } from "lucide-react";
+import { usePreferences } from "@/components/providers/AppProviders";
+import type { Project, ProjectMedia } from "@/data/projects";
 import type { Locale } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
-interface PreviewProps {
+interface ProjectVisualPreviewProps {
   project: Project;
   locale: Locale;
   compact?: boolean;
+  priority?: boolean;
+  zoomOnHover?: boolean;
+  parallax?: boolean;
+  className?: string;
+}
+
+function SpecIcon({
+  kind,
+}: {
+  kind: Extract<ProjectMedia, { type: "spec" }>["kind"];
+}) {
+  if (kind === "pipeline") {
+    return (
+      <Terminal
+        className="h-4 w-4 text-fg-muted"
+        strokeWidth={1.5}
+        aria-hidden="true"
+      />
+    );
+  }
+  if (kind === "metrics") {
+    return (
+      <Activity
+        className="h-4 w-4 text-fg-muted"
+        strokeWidth={1.5}
+        aria-hidden="true"
+      />
+    );
+  }
+  return (
+    <Layers
+      className="h-4 w-4 text-fg-muted"
+      strokeWidth={1.5}
+      aria-hidden="true"
+    />
+  );
+}
+
+function ParallaxImage({
+  src,
+  alt,
+  width,
+  height,
+  priority,
+  zoomOnHover,
+  parallax,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  priority: boolean;
+  zoomOnHover: boolean;
+  parallax: boolean;
+}) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: frameRef,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(
+    scrollYProgress,
+    [0, 1],
+    parallax && !prefersReducedMotion ? [-10, 10] : [0, 0],
+  );
+
+  return (
+    <div
+      ref={frameRef}
+      className="relative aspect-[16/10] w-full overflow-hidden bg-surface"
+    >
+      <m.div
+        style={{ y }}
+        className={cn(
+          "h-full w-full will-change-transform",
+          parallax && !prefersReducedMotion && "scale-[1.06]",
+        )}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          className={cn(
+            "h-full w-full object-cover object-top",
+            zoomOnHover &&
+              "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]",
+          )}
+        />
+      </m.div>
+    </div>
+  );
 }
 
 export function ProjectVisualPreview({
   project,
   locale,
   compact = false,
-}: PreviewProps) {
-  if (project.previewType === "image" && project.images) {
-    return (
-      <div className="overflow-hidden rounded-xl border border-border bg-bg">
-        <div className="flex items-center gap-2 border-b border-border bg-surface-raised px-3 py-2">
-          <span className="h-2 w-2 rounded-full bg-fg-muted/40" />
-          <span className="h-2 w-2 rounded-full bg-fg-muted/40" />
-          <span className="h-2 w-2 rounded-full bg-fg-muted/40" />
-          <span className="ml-2 truncate font-mono text-[11px] text-fg-muted">
-            studora-frontend / dashboard
-          </span>
-        </div>
-        <div
-          className={cn(
-            "relative w-full overflow-hidden bg-surface",
-            compact ? "aspect-[16/10]" : "aspect-[16/9]",
-          )}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.images.dark}
-            alt={project.images.alt[locale]}
-            loading={compact ? "eager" : "lazy"}
-            className="preview-img-dark h-full w-full object-cover object-top"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={project.images.light}
-            alt={project.images.alt[locale]}
-            loading={compact ? "eager" : "lazy"}
-            className="preview-img-light h-full w-full object-cover object-top"
-          />
-        </div>
-      </div>
-    );
-  }
+  priority = false,
+  zoomOnHover = false,
+  parallax = false,
+  className,
+}: ProjectVisualPreviewProps) {
+  const { theme } = usePreferences();
+  const { media } = project;
 
-  if (project.previewType === "pipeline") {
-    const steps = [
-      { label: "config.toml", detail: "patches v2.7.0 · cli v2.8.0" },
-      { label: "check_build.py", detail: "6 expected outputs" },
-      { label: "unittest", detail: "8 tests passed" },
-      { label: "SHA256SUMS.txt", detail: "release gate ready" },
-    ];
+  if (media.type === "themed-image" || media.type === "image") {
+    const src =
+      media.type === "themed-image"
+        ? theme === "light"
+          ? media.light
+          : media.dark
+        : media.src;
 
     return (
-      <div className="overflow-hidden rounded-xl border border-border bg-bg">
-        <div className="flex items-center justify-between border-b border-border bg-surface-raised px-3 py-2">
-          <span className="inline-flex items-center gap-2 font-mono text-[11px] text-fg-secondary">
-            <Terminal className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-            <span>ytrvx-module / check.yml</span>
+      <div
+        className={cn(
+          "overflow-hidden rounded-[8px] border border-border bg-bg",
+          className,
+        )}
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-raised px-3.5 py-2">
+          <span className="truncate font-mono text-xs tracking-[0.01em] text-fg-secondary">
+            {media.label}
           </span>
-          <span className="font-mono text-[11px] text-accent-ink tabular-nums">
-            dry_run
+          <span className="shrink-0 font-mono text-xs text-fg-muted tabular-nums">
+            {media.badge}
           </span>
         </div>
-        <div className={cn("space-y-2 p-4 font-mono text-xs", compact ? "py-3" : "py-5")}>
-          {steps.map((step) => (
-            <div
-              key={step.label}
-              className="flex items-center justify-between gap-3 rounded-lg border border-border bg-surface px-3 py-2"
-            >
-              <span className="inline-flex min-w-0 items-center gap-2 text-fg-primary">
-                <CheckCircle2
-                  className="h-3.5 w-3.5 shrink-0 text-accent-ink"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <span className="truncate">{step.label}</span>
-              </span>
-              <span className="shrink-0 text-[11px] text-fg-muted tabular-nums">
-                {step.detail}
-              </span>
-            </div>
-          ))}
-        </div>
+        <ParallaxImage
+          src={src}
+          alt={media.alt[locale]}
+          width={media.width}
+          height={media.height}
+          priority={priority}
+          zoomOnHover={zoomOnHover}
+          parallax={parallax}
+        />
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-bg">
-      <div className="flex items-center justify-between border-b border-border bg-surface-raised px-3 py-2">
-        <span className="inline-flex items-center gap-2 font-mono text-[11px] text-fg-secondary">
-          <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-          <span>softdev-store / components</span>
+    <div
+      className={cn(
+        "overflow-hidden rounded-[8px] border border-border bg-bg",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-raised px-3.5 py-2">
+        <span className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-[0.01em] text-fg-secondary">
+          <SpecIcon kind={media.kind} />
+          <span className="truncate">{media.label}</span>
         </span>
-        <span className="font-mono text-[11px] text-fg-muted">
-          base-ui v1.8
+        <span className="shrink-0 font-mono text-xs text-accent-ink tabular-nums">
+          {media.badge}
         </span>
       </div>
-      <div className={cn("space-y-3 p-4", compact ? "py-3" : "py-5")}>
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg border border-border bg-surface p-3">
-            <p className="font-mono text-[11px] text-fg-muted">Runtime guard</p>
-            <p className="mt-1 font-mono text-xs text-fg-primary">
-              id · title · price
-            </p>
-          </div>
-          <div className="rounded-lg border border-border bg-surface p-3">
-            <p className="font-mono text-[11px] text-fg-muted">Currency</p>
-            <p className="mt-1 font-mono text-xs text-accent-ink tabular-nums">
-              Intl (id-ID / IDR)
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2.5">
-          <span className="rounded-md bg-accent px-2.5 py-1 text-xs font-medium text-accent-fg">
-            primary
-          </span>
-          <span className="rounded-md border border-border-strong bg-surface-raised px-2.5 py-1 text-xs font-medium text-fg-primary">
-            outline
-          </span>
-          <span className="rounded-md px-2.5 py-1 text-xs text-fg-secondary">
-            ghost
-          </span>
-          <span className="ml-auto font-mono text-[11px] text-fg-muted">
-            cva variants
-          </span>
+
+      <div
+        className={cn(
+          "flex flex-col justify-center",
+          compact ? "p-3.5" : "aspect-[16/10] p-5 sm:p-6",
+        )}
+      >
+        <div className="divide-y divide-border border-y border-border">
+          {media.rows.map((row) => (
+            <div
+              key={row.key}
+              className={cn(
+                "font-mono text-xs",
+                compact
+                  ? "flex flex-col gap-0.5 py-2.5"
+                  : "flex items-center justify-between gap-4 py-3",
+              )}
+            >
+              <span className="inline-flex min-w-0 items-center gap-2 text-fg-primary">
+                {media.kind === "pipeline" ? (
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-accent-ink"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-fg-muted"
+                  />
+                )}
+                <span className={compact ? "text-fg-muted" : "truncate"}>
+                  {row.key}
+                </span>
+              </span>
+              <span
+                className={cn(
+                  "tabular-nums",
+                  compact ? "pl-5 text-xs" : "shrink-0 text-right",
+                  row.highlight ? "text-accent-ink" : "text-fg-secondary",
+                )}
+              >
+                {row.value}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

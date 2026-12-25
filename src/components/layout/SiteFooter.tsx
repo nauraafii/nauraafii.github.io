@@ -16,7 +16,7 @@ export function SiteFooter() {
           href={profile.portfolioRepoUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-9 items-center text-fg-secondary transition-colors hover:text-fg-primary"
+          className="inline-flex min-h-9 items-center text-sm text-fg-secondary transition-colors duration-150 hover:text-fg-primary"
         >
           {copy.footer.source}
         </a>
