@@ -117,7 +117,7 @@ export const dictionary: Record<Locale, UiCopy> = {
         "web & proyek kuliah",
       ],
       intro:
-        "Mahasiswa Teknik Komputer PENS angkatan 2025. Mengarsipkan karya pribadi, proyek UKM Softdev, dan tugas kuliah di bidang perangkat lunak, automasi, serta sistem komputer.",
+        "Mahasiswa Teknik Komputer PENS angkatan 2025. Mengarsipkan karya pribadi, proyek UKM, dan tugas kuliah di bidang perangkat lunak, automasi, serta sistem komputer.",
       primaryCta: "Jelajahi proyek",
       secondaryCta: "GitHub",
       flagshipLabel: "Sorotan utama",
@@ -154,7 +154,7 @@ export const dictionary: Record<Locale, UiCopy> = {
       },
       contexts: {
         coursework: "Kuliah",
-        ukm: "UKM Softdev",
+        ukm: "UKM",
         personal: "Pribadi",
       },
       dialog: {
@@ -221,7 +221,7 @@ export const dictionary: Record<Locale, UiCopy> = {
         "systems & coursework",
       ],
       intro:
-        "Computer Engineering student at PENS, class of 2025. An evolving archive of personal builds, UKM Softdev projects, and university work across software, automation, and computer systems.",
+        "Computer Engineering student at PENS, class of 2025. An evolving archive of personal builds, UKM projects, and university work across software, automation, and computer systems.",
       primaryCta: "Explore projects",
       secondaryCta: "GitHub",
       flagshipLabel: "Featured work",
@@ -258,7 +258,7 @@ export const dictionary: Record<Locale, UiCopy> = {
       },
       contexts: {
         coursework: "Coursework",
-        ukm: "UKM Softdev",
+        ukm: "UKM",
         personal: "Personal",
       },
       dialog: {
