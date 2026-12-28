@@ -184,8 +184,8 @@ export function AboutPageContent() {
                   dengan fokus pada <strong className="font-medium text-ink">perangkat keras</strong>,{" "}
                   <strong className="font-medium text-ink">sistem tertanam (embedded)</strong>, dan{" "}
                   <strong className="font-medium text-ink">perangkat lunak</strong>.
-                  Situs ini mengumpulkan proyek kuliah, karya organisasi, dan
-                  eksperimen pribadi dari semester awal hingga lulus nanti.
+                  Situs ini menjadi arsip jangka panjang untuk proyek teknik, karya
+                  organisasi, kuliah, dan eksperimen pribadi.
                 </p>
                 <p>
                   Arsip yang sudah terpublikasi mencakup pengembangan web dari UKM Softdev (
@@ -205,9 +205,9 @@ export function AboutPageContent() {
                   <span className="font-mono text-[0.9em] text-ink tabular-nums">2025</span>,
                   working across <strong className="font-medium text-ink">hardware</strong>,{" "}
                   <strong className="font-medium text-ink">embedded systems</strong>, and{" "}
-                  <strong className="font-medium text-ink">software</strong>. This archive
-                  collects coursework, organization builds, and personal engineering
-                  projects from semester one through graduation.
+                  <strong className="font-medium text-ink">software</strong>. This site
+                  is a long-term archive for engineering builds, organization work,
+                  coursework, and personal experiments.
                 </p>
                 <p>
                   Published entries currently cover web engineering from UKM Softdev (

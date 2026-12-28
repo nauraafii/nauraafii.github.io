@@ -25,7 +25,8 @@ export const profile = {
   shortName: "Naufal Afifi",
   handle: "nauraafii",
   location: "Surabaya, Indonesia",
-  cohortTag: "CE '25",
+  birthYear: 2006,
+  birthMonth: 5,
   siteUrl: "https://nauraafii.github.io",
   githubUrl: "https://github.com/nauraafii",
   portfolioRepoUrl: "https://github.com/nauraafii/nauraafii.github.io",
@@ -101,3 +102,10 @@ export const timelineEntries: TimelineEntry[] = [
     organization: "Politeknik Elektronika Negeri Surabaya (PENS)",
   },
 ];
+
+export function getAge(now: Date = new Date()): number {
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const hadBirthday = month >= profile.birthMonth;
+  return year - profile.birthYear - (hadBirthday ? 0 : 1);
+}

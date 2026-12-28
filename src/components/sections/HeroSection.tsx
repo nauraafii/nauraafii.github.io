@@ -1,14 +1,28 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useSyncExternalStore, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/AppProviders";
-import { profile } from "@/data/profile";
+import { getAge, profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+
+const noopSubscribe = () => () => {};
+const BUILD_AGE = getAge();
+const BUILD_YEAR = new Date().getFullYear();
 
 export function HeroSection() {
   const { copy } = usePreferences();
+  const age = useSyncExternalStore(
+    noopSubscribe,
+    () => getAge(),
+    () => BUILD_AGE,
+  );
+  const currentYear = useSyncExternalStore(
+    noopSubscribe,
+    () => new Date().getFullYear(),
+    () => BUILD_YEAR,
+  );
   const projectCount = String(projects.length).padStart(2, "0");
 
   return (
@@ -24,8 +38,8 @@ export function HeroSection() {
             className="rise text-[20px] font-medium leading-[1.3] tracking-[-0.025em] text-balance text-ink sm:text-[24px] sm:leading-[1.25]"
           >
             {copy.hero.greeting}
-            <span className="ml-2 inline-block align-baseline font-mono text-[0.72em] font-normal tracking-normal text-muted">
-              [ {profile.cohortTag} ]
+            <span className="ml-2 inline-block align-baseline font-mono text-[0.72em] font-normal tracking-normal text-muted tabular-nums">
+              [ {age}y ]
             </span>
             <span className="block">{copy.hero.roleLine}</span>
             <span className="block text-muted">{copy.hero.subLine}</span>
@@ -67,15 +81,6 @@ export function HeroSection() {
               <span className="text-subtle">]</span>
             </a>
 
-            <Link
-              href="/about/"
-              className="hit-expand inline-flex items-center text-muted transition-colors duration-150 hover:text-ink"
-            >
-              <span className="text-subtle">[</span>
-              <span className="px-0.5">{copy.nav.about}</span>
-              <span className="text-subtle">]</span>
-            </Link>
-
             {profile.socials.map((social) => (
               <a
                 key={social.href}
@@ -102,7 +107,7 @@ export function HeroSection() {
           </p>
           <p className="mt-0.5 text-sm text-muted">{copy.hero.focusShort}</p>
           <p className="mt-1 font-mono text-xs text-subtle tabular-nums">
-            {projectCount} {copy.hero.archiveCountSuffix} · 2025—2026
+            {projectCount} {copy.hero.archiveCountSuffix} · 2025—{currentYear}
           </p>
         </div>
       </div>
