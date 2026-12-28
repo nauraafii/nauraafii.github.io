@@ -237,16 +237,16 @@ export const projects: Project[] = [
     accentColor: "#1d4ed8",
     repoUrl: "https://github.com/nauraafii/softdev-store",
     media: {
-      type: "spec",
-      kind: "architecture",
-      label: "softdev-store / storefront",
-      badge: "Base UI v1.8",
-      rows: [
-        { key: "Primitives", value: "@base-ui/react + shadcn v4" },
-        { key: "Payload guard", value: "id · title · price · URL check", highlight: true },
-        { key: "Lifecycle", value: "AbortController fetch cleanup" },
-        { key: "Formatting", value: "Intl.NumberFormat (id-ID / IDR)" },
-      ],
+      type: "image",
+      src: "/images/projects/softdev-store.webp",
+      width: 1440,
+      height: 900,
+      label: "softdev-store / catalog",
+      badge: "Next.js 16",
+      alt: {
+        id: "Pratinjau katalog Softdev Store dengan pencarian produk, harga IDR, dan keranjang",
+        en: "Softdev Store catalog interface showing product grid, search bar, IDR pricing, and cart",
+      },
     },
     role: {
       id: "Starter Storefront & Pola Komponen",
