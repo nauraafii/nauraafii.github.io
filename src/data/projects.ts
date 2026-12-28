@@ -302,6 +302,162 @@ export const projects: Project[] = [
     },
     stack: ["Next.js 16", "React 19", "Base UI", "Tailwind v4", "CVA", "Lucide"],
   },
+  {
+    index: "04",
+    slug: "youtube-zen-mode",
+    title: "YouTube Zen Mode",
+    category: "web",
+    context: "personal",
+    year: "2026",
+    featured: false,
+    accentColor: "#3f3f46",
+    repoUrl: "https://github.com/nauraafii/youtube-zen-mode",
+    media: {
+      type: "spec",
+      kind: "architecture",
+      label: "youtube-zen-mode / userscript",
+      badge: "v1.1.0",
+      rows: [
+        { key: "Injection", value: "document-start · attribute CSS" },
+        { key: "Modules", value: "6 toggles · Alt+Z · GM_setValue", highlight: true },
+        { key: "CSP safety", value: "Trusted Types · zero innerHTML" },
+        { key: "Tests", value: "9 node --test regression checks" },
+      ],
+    },
+    role: {
+      id: "Userscript Browser & Arsitektur DOM",
+      en: "Browser Userscript & DOM Architecture",
+    },
+    summary: {
+      id: "Userscript Tampermonkey ringan tanpa dependensi untuk tampilan YouTube desktop bebas distraksi algoritmik.",
+      en: "Zero-dependency Tampermonkey userscript that removes algorithmic distractions on desktop YouTube without breaking core workflows.",
+    },
+    archiveLine: {
+      id: "Userscript YouTube desktop dengan CSS berbasis atribut, redirect Shorts, dan kontrol Alt+Z.",
+      en: "Desktop YouTube userscript with attribute-driven CSS, Shorts redirect, and Alt+Z controls.",
+    },
+    outcomes: {
+      id: [
+        "Menyembunyikan Home feed, Shorts, rekomendasi sidebar, end screen, autoplay, dan clutter pencarian tanpa merusak komentar, langganan, playlist, atau transkrip",
+        "Mengalihkan /shorts/<id> ke pemutar reguler /watch?v=<id> dengan 6 modul toggle tersimpan di GM_setValue",
+        "Patuh terhadap Trusted Types CSP YouTube tanpa innerHTML maupun MutationObserver permanen",
+      ],
+      en: [
+        "Suppresses Home feed, Shorts, sidebar recommendations, end screens, autoplay, and search clutter while preserving comments, subscriptions, playlists, and transcripts",
+        "Redirects /shorts/<id> to /watch?v=<id> with 6 modular toggles persisted via GM_setValue",
+        "Compliant with YouTube Trusted Types CSP using zero innerHTML sinks and no permanent MutationObserver",
+      ],
+    },
+    problem: {
+      id: "YouTube desktop memadati halaman utama, sidebar tontonan, dan hasil pencarian dengan umpan algoritmik serta Shorts yang mengganggu fokus. YouTube Zen Mode menyaring distraksi tersebut sejak document-start sambil mempertahankan komentar, playlist, live chat, dan transkrip.",
+      en: "Desktop YouTube crowds the home page, watch sidebar, and search results with algorithmic feeds and Shorts. YouTube Zen Mode strips those distractions at document-start while preserving comments, playlists, live chat, and transcripts.",
+    },
+    architecture: {
+      id: [
+        "Berjalan pada @run-at document-start memakai CSS berbasis atribut (html[data-yt-zen='on']) untuk mencegah FOUC dan menghindari overhead MutationObserver permanen.",
+        "Menangani transisi SPA YouTube lewat event yt-navigate-*, yt-page-data-updated, popstate, dan window.onurlchange.",
+        "Memusatkan pemutar video saat #related disembunyikan hanya ketika panel Playlist, Live Chat, atau Transkrip sedang tidak terbuka.",
+        "Menyediakan pintasan Alt+Z (aman di input teks), pil status di sudut kanan bawah, serta sinkronisasi menu Tampermonkey via GM_setValue.",
+      ],
+      en: [
+        "Injects at @run-at document-start with attribute-driven CSS (html[data-yt-zen='on']) to prevent FOUC and avoid permanent MutationObserver overhead.",
+        "Tracks YouTube SPA navigation through yt-navigate-*, yt-page-data-updated, popstate, and window.onurlchange.",
+        "Centers the video player when hiding #related only if Playlist, Live Chat, and Transcript panels are closed.",
+        "Exposes Alt+Z shortcut (ignored inside text inputs), bottom-right status pill, and mirrored Tampermonkey menu persisted via GM_setValue.",
+      ],
+    },
+    verification: {
+      id: [
+        "9 uji regresi offline via node --test (Node.js 20+) memverifikasi sintaks node --check dan metadata v1.1.0.",
+        "Menguji sanitasi konfigurasi tersimpan yang korup, pemulihan DOM null saat document-start, serta keamanan Trusted Types CSP.",
+        "Memastikan toggle autoplay pada halaman tontonan dan pengabaian keydown Alt+Z berulang berjalan konsisten.",
+      ],
+      en: [
+        "9 offline regression tests via node --test (Node.js 20+) verify node --check syntax and v1.1.0 metadata.",
+        "Validates sanitization of corrupted persisted configs, null DOM recovery at document-start, and Trusted Types CSP safety.",
+        "Covers watch-page autoplay disabling even with preceding hidden preview toggles and ignores repeated Alt+Z keydown events.",
+      ],
+    },
+    stack: ["JavaScript", "CSS", "Tampermonkey", "Node Test"],
+  },
+  {
+    index: "05",
+    slug: "unified-cpu-tamper",
+    title: "Unified CPU Tamer",
+    category: "systems",
+    context: "personal",
+    year: "2026",
+    featured: false,
+    accentColor: "#15803d",
+    repoUrl: "https://github.com/nauraafii/unified-cpu-tamper",
+    media: {
+      type: "spec",
+      kind: "metrics",
+      label: "unified-cpu-tamer / scheduler",
+      badge: "v1.1.0",
+      rows: [
+        { key: "YouTube mode", value: "Playback-aware rAF (800 ms window)" },
+        { key: "Idle wakeups", value: "0 / sec · 150 ms on-demand watchdog", highlight: true },
+        { key: "Web mode", value: "MutationObserver + MessageChannel" },
+        { key: "Tests", value: "10 node --test runtime checks" },
+      ],
+    },
+    role: {
+      id: "Penjadwalan Timer Browser & Optimasi Runtime",
+      en: "Browser Timer Scheduling & Runtime Tuning",
+    },
+    summary: {
+      id: "Userscript Tampermonkey tunggal bebas konflik yang menggabungkan throttling AnimationFrame YouTube dan micro-scheduling timer web.",
+      en: "Single collision-free Tampermonkey userscript unifying playback-aware YouTube AnimationFrame throttling and lightweight web timer micro-scheduling.",
+    },
+    archiveLine: {
+      id: "Penjadwal timer dual-mode tanpa idle wakeup untuk menekan beban CPU dan daya browser.",
+      en: "Dual-mode browser timer scheduler with zero idle wakeups to lower CPU and power overhead.",
+    },
+    outcomes: {
+      id: [
+        "Menggabungkan konsep YouTube CPU Tamer dan Web CPU Tamer karya CY Fung (MIT) ke satu dispatcher tanpa bentrok mutex nzsxclvflluv",
+        "Nol idle wakeup per detik berkat watchdog 150 ms on-demand menggantikan setInterval permanen",
+        "Membersihkan konteks probe WebGL segera lewat WEBGL_lose_context untuk mencegah kebocoran GPU",
+      ],
+      en: [
+        "Unifies CY Fung's MIT-licensed YouTube CPU Tamer and Web CPU Tamer concepts into one dispatcher sharing the nzsxclvflluv guard",
+        "Zero idle wakeups per second via an on-demand 150 ms fallback watchdog instead of a permanent polling interval",
+        "Releases the WebGL capability probe context immediately with WEBGL_lose_context to avoid GPU leaks",
+      ],
+    },
+    problem: {
+      id: "Menjalankan YouTube CPU Tamer dan Web CPU Tamer secara terpisah memicu konflik mutex di YouTube, sedangkan timer polling permanen tetap membangunkan CPU saat idle. Unified CPU Tamer menyatukan keduanya dalam satu skrip MAIN_WORLD yang bersih dan hemat daya.",
+      en: "Running separate YouTube CPU Tamer and Web CPU Tamer scripts causes a mutex collision on YouTube, while permanent polling timers still wake the CPU at idle. Unified CPU Tamer merges both into one clean MAIN_WORLD dispatcher.",
+    },
+    architecture: {
+      id: [
+        "Mode YouTube (dengan WebGL): menyelaraskan setTimeout/setInterval ke animation frame hanya saat video aktif (timeupdate dalam 800 ms) disertai watchdog fallback 150 ms on-demand.",
+        "Mode Web generik (situs http/https lain): menunda setTimeout, setInterval, dan requestAnimationFrame lewat gerbang giliran MutationObserver + MessageChannel.",
+        "Berjalan di MAIN_WORLD (@inject-into page, @sandbox raw) dengan penjaga mutex nzsxclvflluv yang keluar diam-diam jika skrip lama masih aktif.",
+        "Selalu memanggil clearTimeout/clearInterval asli, membatalkan handle rAF basi saat watchdog aktif, menjaga strict-mode this === window, dan membersihkan iframe sandbox saat galat.",
+      ],
+      en: [
+        "YouTube mode (with WebGL): aligns frequent setTimeout/setInterval ticks to animation frames only during active playback (timeupdate within 800 ms) backed by a 150 ms on-demand fallback watchdog.",
+        "Generic web mode (other http/https sites): defers setTimeout, setInterval, and requestAnimationFrame through a MutationObserver + MessageChannel turn gate.",
+        "Runs in MAIN_WORLD (@inject-into page, @sandbox raw) with a shared nzsxclvflluv mutex guard that exits silently if an older copy is active.",
+        "Always clears native timer IDs, cancels stale rAF handles on watchdog timeout, preserves strict-mode this === window, and cleans up the sandboxed iframe on SecurityError.",
+      ],
+    },
+    verification: {
+      id: [
+        "10 uji runtime dan statis via node --test (Node.js 20+) memeriksa sintaks node --check, direktif MAIN_WORLD, dan keamanan Trusted Types.",
+        "Memverifikasi propagasi clearTimeout/clearInterval asli, pemeliharaan this === window di strict mode, serta pembatalan handle rawRAF saat watchdog memicu.",
+        "Menguji penanganan DocumentTimeline pada currentTime === 0 dan pembersihan kontainer iframe saat SecurityError.",
+      ],
+      en: [
+        "10 runtime and static tests via node --test (Node.js 20+) validate node --check syntax, MAIN_WORLD directives, and Trusted Types safety.",
+        "Verifies native clearTimeout/clearInterval propagation, strict-mode this === window preservation, and stale rawRAF cancellation on watchdog timeout.",
+        "Covers DocumentTimeline at currentTime === 0 and <noscript><iframe> cleanup on SecurityError.",
+      ],
+    },
+    stack: ["JavaScript", "Web APIs", "Tampermonkey", "Node Test"],
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
