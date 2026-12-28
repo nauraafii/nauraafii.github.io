@@ -93,9 +93,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
     const applyTheme = () => {
       try {
         window.localStorage.setItem("theme", next);
-      } catch {
-        // Ignore storage write errors.
-      }
+      } catch {}
       document.documentElement.dataset.theme = next;
       notify();
     };
@@ -117,9 +115,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   const setLocale = useCallback((next: Locale) => {
     try {
       window.localStorage.setItem("locale", next);
-    } catch {
-      // Ignore storage write errors.
-    }
+    } catch {}
     document.documentElement.lang = next;
     notify();
   }, []);

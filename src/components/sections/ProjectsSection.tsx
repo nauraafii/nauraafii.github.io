@@ -89,7 +89,6 @@ export function ProjectsSection({
       className="scroll-mt-16 border-t border-border py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Tier 1: Selected Work */}
         <Reveal>
           <div className="max-w-2xl">
             <h2
@@ -235,7 +234,6 @@ export function ProjectsSection({
           })}
         </div>
 
-        {/* Tier 2: Scalable Project Archive */}
         <div
           id="archive"
           className="mt-20 border-t border-border-strong pt-14 sm:mt-24 sm:pt-16"
@@ -421,7 +419,6 @@ export function ProjectsSection({
               )}
             </div>
 
-            {/* Subtle desktop hover/focus specimen preview */}
             <aside
               aria-label={copy.projects.previewLabel}
               className="hidden lg:sticky lg:top-24 lg:col-span-4 lg:block"

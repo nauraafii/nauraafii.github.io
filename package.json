@@ -1,7 +1,7 @@
 {
   "name": "nauraafii-portfolio",
   "version": "2.0.0",
-  "description": "Bilingual personal portfolio built with Next.js 16, React 19, Tailwind CSS v4, Base UI, and Framer Motion.",
+  "description": "Bilingual Computer Engineering portfolio and project archive.",
   "private": true,
   "engines": {
     "node": ">=20.9.0"
@@ -9,9 +9,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && npm run build"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

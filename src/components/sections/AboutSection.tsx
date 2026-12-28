@@ -15,7 +15,6 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Structured hairline technical focus rows */}
           <div className="lg:col-span-7">
             <Reveal>
               <h2
@@ -53,7 +52,6 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right: Tight chronological timeline */}
           <div className="lg:col-span-5 lg:border-l lg:border-border lg:pl-10">
             <Reveal delay={0.08}>
               <h3 className="font-serif text-2xl font-normal leading-[1.15] tracking-[-0.02em] text-fg-primary">

@@ -27,9 +27,7 @@ export const profile = {
   siteUrl: "https://nauraafii.github.io",
   githubUrl: "https://github.com/nauraafii",
   portfolioRepoUrl: "https://github.com/nauraafii/nauraafii.github.io",
-  // Set a public email address here to enable the one-click copy button in ContactSection.
   email: null as string | null,
-  // Optional extra profile links (e.g., LinkedIn, ORCID, etc.) rendered in ContactSection.
   socials: [] as SocialLink[],
 };
 

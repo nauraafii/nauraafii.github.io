@@ -5,8 +5,6 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const DialogRoot = BaseDialog.Root;
-export const DialogTrigger = BaseDialog.Trigger;
-export const DialogClose = BaseDialog.Close;
 
 export function DialogContent({
   className,

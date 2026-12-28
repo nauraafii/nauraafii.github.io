@@ -1,12 +1,5 @@
 import type { Locale } from "./i18n";
 
-/**
- * 100% data-driven project catalog (Semester 1 through graduation).
- * Adding a new project only requires appending one object below (plus an
- * optional image in `public/images/projects/`). Domain filters, archive rows,
- * hover previews, and static `/projects/[slug]/` case-study routes update
- * automatically without editing any UI components.
- */
 export type ProjectCategory = "web" | "systems" | "embedded" | "other";
 export type ProjectContext = "coursework" | "ukm" | "personal";
 
