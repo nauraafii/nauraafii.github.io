@@ -25,6 +25,9 @@ export interface UiCopy {
     allFilter: string;
     countSingular: string;
     countPlural: string;
+    emptyHeading: string;
+    emptyDescription: string;
+    resetFilter: string;
     openProject: string;
     sourceCode: string;
     latestRelease: string;
@@ -90,11 +93,11 @@ export const dictionary: Record<Locale, UiCopy> = {
     hero: {
       greeting: "Halo, saya Naufal Abrar Afifi",
       roleLine: "Mahasiswa Teknik Komputer di PENS",
-      subLine: "Membangun perangkat lunak, sistem & proyek kuliah",
+      subLine: "Membangun perangkat keras, lunak & sistem",
       statusPrefix: "Sedang menempuh studi Teknik Komputer di PENS",
       aboutCta: "Tentang saya",
       statusLabel: "Lokasi & fokus",
-      focusShort: "Perangkat lunak · Sistem · Perangkat keras",
+      focusShort: "Perangkat lunak · Perangkat keras · Sistem",
       archiveCountSuffix: "proyek terarsip",
       githubLabel: "GitHub",
     },
@@ -103,6 +106,10 @@ export const dictionary: Record<Locale, UiCopy> = {
       allFilter: "Semua",
       countSingular: "proyek",
       countPlural: "proyek",
+      emptyHeading: "Belum ada entri terpublikasi",
+      emptyDescription:
+        "Proyek perangkat keras dan embedded sedang didokumentasikan dan akan segera diunggah di sini.",
+      resetFilter: "Lihat semua proyek",
       openProject: "Buka",
       sourceCode: "Kode",
       latestRelease: "Rilis",
@@ -112,9 +119,9 @@ export const dictionary: Record<Locale, UiCopy> = {
       semesterShort: "Smt",
       semesterFull: "Semester",
       categories: {
-        web: "Web & Perangkat Lunak",
+        web: "Perangkat Lunak & Web",
         systems: "Sistem & Automasi",
-        embedded: "Embedded & Perangkat Keras",
+        embedded: "Perangkat Keras & Embedded",
         other: "Lainnya",
       },
       contexts: {
@@ -166,11 +173,11 @@ export const dictionary: Record<Locale, UiCopy> = {
     hero: {
       greeting: "Hi, I’m Naufal Abrar Afifi",
       roleLine: "Computer Engineering student at PENS",
-      subLine: "Building software, systems & coursework",
+      subLine: "Building hardware, software & systems",
       statusPrefix: "Currently studying Computer Engineering at PENS",
       aboutCta: "About me",
       statusLabel: "Location & focus",
-      focusShort: "Software · Systems · Hardware",
+      focusShort: "Software · Hardware · Systems",
       archiveCountSuffix: "archived projects",
       githubLabel: "GitHub",
     },
@@ -179,6 +186,10 @@ export const dictionary: Record<Locale, UiCopy> = {
       allFilter: "All",
       countSingular: "project",
       countPlural: "projects",
+      emptyHeading: "No published entries yet",
+      emptyDescription:
+        "Hardware and embedded projects are being documented and will be uploaded here soon.",
+      resetFilter: "View all projects",
       openProject: "View",
       sourceCode: "Source",
       latestRelease: "Release",
@@ -188,9 +199,9 @@ export const dictionary: Record<Locale, UiCopy> = {
       semesterShort: "Smt",
       semesterFull: "Semester",
       categories: {
-        web: "Web & Software",
+        web: "Software & Web",
         systems: "Systems & Automation",
-        embedded: "Embedded & Hardware",
+        embedded: "Hardware & Embedded",
         other: "Other",
       },
       contexts: {

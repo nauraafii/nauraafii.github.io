@@ -16,7 +16,7 @@ const personJsonLd = {
     name: "Politeknik Elektronika Negeri Surabaya (PENS)",
   },
   description:
-    "Computer Engineering student at PENS (class of 2025) building software, systems, automation, and university engineering projects.",
+    "Computer Engineering student at PENS (class of 2025) building hardware, embedded systems, software, and automation projects.",
 };
 
 export default function HomePage() {

@@ -41,7 +41,7 @@ export type ProjectMedia =
     }
   | {
       type: "spec";
-      kind: "pipeline" | "architecture" | "metrics";
+      kind: "pipeline" | "architecture" | "metrics" | "hardware";
       label: string;
       badge: string;
       rows: ProjectSpecRow[];

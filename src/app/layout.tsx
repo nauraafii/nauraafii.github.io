@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s — Naufal Abrar Afifi",
   },
   description:
-    "Engineering portfolio and project archive by Naufal Abrar Afifi (Computer Engineering, PENS, class of 2025), covering software, systems, automation, and university coursework.",
+    "Engineering portfolio and project archive by Naufal Abrar Afifi (Computer Engineering, PENS, class of 2025), covering hardware, embedded systems, software, automation, and university coursework.",
   alternates: {
     canonical: "/",
   },
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "Naufal Abrar Afifi",
     title: "Naufal Abrar Afifi — Computer Engineering Portfolio",
     description:
-      "Project archive across software, systems, automation, and Computer Engineering coursework at PENS.",
+      "Project archive across hardware, embedded systems, software, automation, and Computer Engineering coursework at PENS.",
     images: [
       {
         url: "/images/projects/studora-light.webp",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Naufal Abrar Afifi — Computer Engineering Portfolio",
     description:
-      "Project archive across software, systems, automation, and Computer Engineering coursework at PENS.",
+      "Project archive across hardware, embedded systems, software, automation, and Computer Engineering coursework at PENS.",
     images: ["/images/projects/studora-light.webp"],
   },
 };

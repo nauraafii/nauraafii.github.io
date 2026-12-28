@@ -180,20 +180,21 @@ export function AboutPageContent() {
                 <p>
                   Mahasiswa <strong className="font-medium text-ink">Teknik Komputer</strong>{" "}
                   di Politeknik Elektronika Negeri Surabaya (PENS), angkatan{" "}
-                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2025</span>.
+                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2025</span>,
+                  dengan fokus pada <strong className="font-medium text-ink">perangkat keras</strong>,{" "}
+                  <strong className="font-medium text-ink">sistem tertanam (embedded)</strong>, dan{" "}
+                  <strong className="font-medium text-ink">perangkat lunak</strong>.
                   Situs ini mengumpulkan proyek kuliah, karya organisasi, dan
                   eksperimen pribadi dari semester awal hingga lulus nanti.
                 </p>
                 <p>
-                  Pada tahun{" "}
-                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2026</span>{" "}
-                  bergabung dengan UKM Softdev untuk mendalami arsitektur komponen
-                  dan pengembangan web modern, menghasilkan{" "}
-                  {renderProjectLink("studora-frontend", "Studora Frontend")} dan{" "}
-                  {renderProjectLink("softdev-store", "Softdev Store")}. Di sisi
-                  sistem dan automasi, saya memelihara{" "}
-                  {renderProjectLink("ytrvx-module", "YTRVX Module")} dengan
-                  verifikasi rilis otomatis.
+                  Arsip yang sudah terpublikasi mencakup pengembangan web dari UKM Softdev (
+                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2026</span>
+                  ) — {renderProjectLink("studora-frontend", "Studora Frontend")} dan{" "}
+                  {renderProjectLink("softdev-store", "Softdev Store")} — serta automasi
+                  build pada {renderProjectLink("ytrvx-module", "YTRVX Module")}. Proyek
+                  perangkat keras, elektronika digital, dan sistem tertanam akan
+                  ditambahkan seiring berjalannya kuliah dan eksperimen.
                 </p>
               </>
             ) : (
@@ -201,20 +202,21 @@ export function AboutPageContent() {
                 <p>
                   <strong className="font-medium text-ink">Computer Engineering</strong>{" "}
                   student at Politeknik Elektronika Negeri Surabaya (PENS), class of{" "}
-                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2025</span>.
-                  This archive collects coursework, organization builds, and
-                  personal engineering projects from semester one through graduation.
+                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2025</span>,
+                  working across <strong className="font-medium text-ink">hardware</strong>,{" "}
+                  <strong className="font-medium text-ink">embedded systems</strong>, and{" "}
+                  <strong className="font-medium text-ink">software</strong>. This archive
+                  collects coursework, organization builds, and personal engineering
+                  projects from semester one through graduation.
                 </p>
                 <p>
-                  In{" "}
-                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2026</span>{" "}
-                  I joined UKM Softdev to practice component architecture and modern
-                  web engineering, building{" "}
-                  {renderProjectLink("studora-frontend", "Studora Frontend")} and{" "}
-                  {renderProjectLink("softdev-store", "Softdev Store")}. On the
-                  systems and automation side, I maintain{" "}
-                  {renderProjectLink("ytrvx-module", "YTRVX Module")} with
-                  automated release verification.
+                  Published entries currently cover web engineering from UKM Softdev (
+                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2026</span>
+                  ) — {renderProjectLink("studora-frontend", "Studora Frontend")} and{" "}
+                  {renderProjectLink("softdev-store", "Softdev Store")} — alongside build
+                  automation in {renderProjectLink("ytrvx-module", "YTRVX Module")}.
+                  Hardware, digital electronics, and embedded systems builds are added
+                  as coursework and lab projects complete.
                 </p>
               </>
             )}
