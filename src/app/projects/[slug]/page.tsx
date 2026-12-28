@@ -25,7 +25,7 @@ export async function generateMetadata({
       ? project.media.dark
       : project.media.type === "image"
         ? project.media.src
-        : "/images/projects/studora-dark.webp";
+        : "/images/projects/studora-light.webp";
 
   return {
     title: project.title,

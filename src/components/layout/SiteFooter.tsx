@@ -1,18 +1,27 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/AppProviders";
 import { profile } from "@/data/profile";
 
+const noopSubscribe = () => () => {};
+const BUILD_YEAR = new Date().getFullYear();
+
 export function SiteFooter() {
   const { copy } = usePreferences();
+  const currentYear = useSyncExternalStore(
+    noopSubscribe,
+    () => new Date().getFullYear(),
+    () => BUILD_YEAR,
+  );
 
   return (
     <footer className="mt-auto px-[var(--gutter)] pt-24 pb-6 sm:pt-28">
       <div className="flex items-center justify-between gap-4 text-sm font-medium text-muted">
         <span className="tabular-nums">
-          © 2026
+          © {currentYear}
           <span className="hidden sm:inline"> {profile.name}</span>
         </span>
 

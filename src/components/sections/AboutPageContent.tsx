@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -16,7 +16,36 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { EASE } from "@/components/motion/MotionPrimitives";
 import { ProjectVisualPreview } from "@/components/sections/ProjectPreviews";
 import { focusAreas, profile, timelineEntries } from "@/data/profile";
-import { getProjectBySlug, type Project } from "@/data/projects";
+import { projects, type Project, type ProjectCategory } from "@/data/projects";
+
+const DOMAIN_ORDER: ProjectCategory[] = ["web", "embedded", "systems", "other"];
+
+function renderInlineList(
+  items: ReactNode[],
+  conjunction: string,
+  oxfordComma: boolean,
+): ReactNode {
+  if (items.length <= 1) return items;
+  if (items.length === 2) {
+    return (
+      <>
+        {items[0]} {conjunction} {items[1]}
+      </>
+    );
+  }
+  return items.map((item, idx) => {
+    if (idx === 0) return <Fragment key={idx}>{item}</Fragment>;
+    if (idx === items.length - 1) {
+      return (
+        <Fragment key={idx}>
+          {oxfordComma ? ", " : " "}
+          {conjunction} {item}
+        </Fragment>
+      );
+    }
+    return <Fragment key={idx}>, {item}</Fragment>;
+  });
+}
 
 export function AboutPageContent() {
   const { locale, copy } = usePreferences();
@@ -66,25 +95,35 @@ export function AboutPageContent() {
     }
   };
 
-  const renderProjectLink = (slug: string, label: string) => {
-    const project = getProjectBySlug(slug);
-    return (
-      <Link
-        href={`/projects/${slug}/`}
-        onPointerEnter={(event) => {
-          if (project && event.pointerType === "mouse") {
-            setPreviewProject(project);
-          }
-        }}
-        onPointerMove={handleTriggerMove}
-        onPointerLeave={resetPreview}
-        onBlur={resetPreview}
-        className="font-medium text-ink underline decoration-dotted decoration-hairline-strong underline-offset-4 transition-colors duration-150 hover:decoration-ink"
-      >
-        {label}
-      </Link>
-    );
-  };
+  const renderProjectLink = (project: Project) => (
+    <Link
+      href={`/projects/${project.slug}/`}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") {
+          setPreviewProject(project);
+        }
+      }}
+      onPointerMove={handleTriggerMove}
+      onPointerLeave={resetPreview}
+      onBlur={resetPreview}
+      className="font-medium text-ink underline decoration-dotted decoration-hairline-strong underline-offset-4 transition-colors duration-150 hover:decoration-ink"
+    >
+      {project.title}
+    </Link>
+  );
+
+  const activeCategories = DOMAIN_ORDER.filter((cat) =>
+    projects.some((project) => project.category === cat),
+  );
+  const hasHardware = projects.some((project) => project.category === "embedded");
+  const visibleProjects = projects.length <= 8 ? projects : projects.slice(0, 8);
+  const overflowCount = projects.length - visibleProjects.length;
+  const domainLabels = activeCategories.map(
+    (cat) => copy.projects.categories[cat],
+  );
+  const projectLinks = visibleProjects.map((project) =>
+    renderProjectLink(project),
+  );
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -188,13 +227,25 @@ export function AboutPageContent() {
                   organisasi, kuliah, dan eksperimen pribadi.
                 </p>
                 <p>
-                  Arsip yang sudah terpublikasi mencakup pengembangan web dari UKM Softdev (
-                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2026</span>
-                  ) — {renderProjectLink("studora-frontend", "Studora Frontend")} dan{" "}
-                  {renderProjectLink("softdev-store", "Softdev Store")} — serta automasi
-                  build pada {renderProjectLink("ytrvx-module", "YTRVX Module")}. Proyek
-                  perangkat keras, elektronika digital, dan sistem tertanam akan
-                  ditambahkan seiring berjalannya kuliah dan eksperimen.
+                  Saat ini terdapat{" "}
+                  <span className="font-mono text-[0.9em] text-ink tabular-nums">
+                    {projects.length}
+                  </span>{" "}
+                  proyek terpublikasi di bidang{" "}
+                  {renderInlineList(domainLabels, "dan", false)} —{" "}
+                  {renderInlineList(projectLinks, "dan", false)}
+                  {overflowCount > 0 && (
+                    <>
+                      , dan{" "}
+                      <Link
+                        href="/"
+                        className="font-medium text-ink underline decoration-dotted decoration-hairline-strong underline-offset-4 transition-colors duration-150 hover:decoration-ink"
+                      >
+                        {overflowCount} lainnya
+                      </Link>
+                    </>
+                  )}
+                  .{!hasHardware && " Proyek perangkat keras dan embedded akan masuk ke indeks ini begitu dipublikasikan."}
                 </p>
               </>
             ) : (
@@ -210,13 +261,25 @@ export function AboutPageContent() {
                   coursework, and personal experiments.
                 </p>
                 <p>
-                  Published entries currently cover web engineering from UKM Softdev (
-                  <span className="font-mono text-[0.9em] text-ink tabular-nums">2026</span>
-                  ) — {renderProjectLink("studora-frontend", "Studora Frontend")} and{" "}
-                  {renderProjectLink("softdev-store", "Softdev Store")} — alongside build
-                  automation in {renderProjectLink("ytrvx-module", "YTRVX Module")}.
-                  Hardware, digital electronics, and embedded systems builds are added
-                  as coursework and lab projects complete.
+                  Currently documenting{" "}
+                  <span className="font-mono text-[0.9em] text-ink tabular-nums">
+                    {projects.length}
+                  </span>{" "}
+                  published projects across{" "}
+                  {renderInlineList(domainLabels, "and", true)} —{" "}
+                  {renderInlineList(projectLinks, "and", true)}
+                  {overflowCount > 0 && (
+                    <>
+                      , and{" "}
+                      <Link
+                        href="/"
+                        className="font-medium text-ink underline decoration-dotted decoration-hairline-strong underline-offset-4 transition-colors duration-150 hover:decoration-ink"
+                      >
+                        {overflowCount} more
+                      </Link>
+                    </>
+                  )}
+                  .{!hasHardware && " Hardware and embedded builds join this index as they are published."}
                 </p>
               </>
             )}
