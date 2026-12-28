@@ -49,9 +49,9 @@ function notify() {
 function getThemeSnapshot(): Theme {
   try {
     const saved = window.localStorage.getItem("theme");
-    return saved === "light" || saved === "dark" ? saved : "dark";
+    return saved === "dark" || saved === "light" ? saved : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -64,7 +64,7 @@ function getLocaleSnapshot(): Locale {
   }
 }
 
-const getServerThemeSnapshot = (): Theme => "dark";
+const getServerThemeSnapshot = (): Theme => "light";
 const getServerLocaleSnapshot = (): Locale => "id";
 
 export function AppProviders({ children }: { children: ReactNode }) {

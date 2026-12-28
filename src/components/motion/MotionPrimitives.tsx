@@ -1,26 +1,14 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { m, useScroll, useSpring } from "framer-motion";
+import { m } from "framer-motion";
 
-export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
-
-export function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 280,
-    damping: 32,
-    restDelta: 0.001,
-  });
-
-  return (
-    <m.div
-      aria-hidden="true"
-      style={{ scaleX }}
-      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] origin-left bg-accent"
-    />
-  );
-}
+export const EASE = [0.22, 1, 0.36, 1] as const;
+export const SPRING_SNAPPY = {
+  stiffness: 420,
+  damping: 32,
+  mass: 0.35,
+} as const;
 
 interface RevealProps {
   children: ReactNode;
@@ -32,10 +20,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <m.div
       className={className}
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.36, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.5, delay, ease: EASE }}
     >
       {children}
     </m.div>

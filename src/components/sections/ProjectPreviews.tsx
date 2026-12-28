@@ -1,126 +1,34 @@
 "use client";
 
-import { useRef } from "react";
-import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Activity, CheckCircle2, Layers, Terminal } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import { usePreferences } from "@/components/providers/AppProviders";
-import type { Project, ProjectMedia } from "@/data/projects";
+import type { Project } from "@/data/projects";
 import type { Locale } from "@/data/i18n";
 import { cn } from "@/lib/utils";
 
 interface ProjectVisualPreviewProps {
   project: Project;
   locale: Locale;
-  compact?: boolean;
   priority?: boolean;
-  zoomOnHover?: boolean;
-  parallax?: boolean;
+  compact?: boolean;
   className?: string;
-}
-
-function SpecIcon({
-  kind,
-}: {
-  kind: Extract<ProjectMedia, { type: "spec" }>["kind"];
-}) {
-  if (kind === "pipeline") {
-    return (
-      <Terminal
-        className="h-4 w-4 text-fg-muted"
-        strokeWidth={1.5}
-        aria-hidden="true"
-      />
-    );
-  }
-  if (kind === "metrics") {
-    return (
-      <Activity
-        className="h-4 w-4 text-fg-muted"
-        strokeWidth={1.5}
-        aria-hidden="true"
-      />
-    );
-  }
-  return (
-    <Layers
-      className="h-4 w-4 text-fg-muted"
-      strokeWidth={1.5}
-      aria-hidden="true"
-    />
-  );
-}
-
-function ParallaxImage({
-  src,
-  alt,
-  width,
-  height,
-  priority,
-  zoomOnHover,
-  parallax,
-}: {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-  priority: boolean;
-  zoomOnHover: boolean;
-  parallax: boolean;
-}) {
-  const frameRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: frameRef,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(
-    scrollYProgress,
-    [0, 1],
-    parallax && !prefersReducedMotion ? [-10, 10] : [0, 0],
-  );
-
-  return (
-    <div
-      ref={frameRef}
-      className="relative aspect-[16/10] w-full overflow-hidden bg-surface"
-    >
-      <m.div
-        style={{ y }}
-        className={cn(
-          "h-full w-full will-change-transform",
-          parallax && !prefersReducedMotion && "scale-[1.06]",
-        )}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={priority ? "eager" : "lazy"}
-          decoding={priority ? "sync" : "async"}
-          className={cn(
-            "h-full w-full object-cover object-top",
-            zoomOnHover &&
-              "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]",
-          )}
-        />
-      </m.div>
-    </div>
-  );
 }
 
 export function ProjectVisualPreview({
   project,
   locale,
-  compact = false,
   priority = false,
-  zoomOnHover = false,
-  parallax = false,
+  compact = false,
   className,
 }: ProjectVisualPreviewProps) {
   const { theme } = usePreferences();
+  const prefersReducedMotion = useReducedMotion();
   const { media } = project;
+
+  const shellClass = cn(
+    "overflow-hidden rounded-[12px] bg-surface shadow-[var(--frame-shadow)] sm:rounded-[16px]",
+    className,
+  );
 
   if (media.type === "themed-image" || media.type === "image") {
     const src =
@@ -131,95 +39,105 @@ export function ProjectVisualPreview({
         : media.src;
 
     return (
-      <div
-        className={cn(
-          "overflow-hidden rounded-[8px] border border-border bg-bg",
-          className,
-        )}
-      >
-        <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-raised px-3.5 py-2">
-          <span className="truncate font-mono text-xs tracking-[0.01em] text-fg-secondary">
-            {media.label}
-          </span>
-          <span className="shrink-0 font-mono text-xs text-fg-muted tabular-nums">
-            {media.badge}
-          </span>
+      <div className={shellClass}>
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={media.alt[locale]}
+            width={media.width}
+            height={media.height}
+            loading={priority ? "eager" : "lazy"}
+            decoding={priority ? "sync" : "async"}
+            className="h-full w-full object-cover object-top"
+          />
         </div>
-        <ParallaxImage
-          src={src}
-          alt={media.alt[locale]}
-          width={media.width}
-          height={media.height}
-          priority={priority}
-          zoomOnHover={zoomOnHover}
-          parallax={parallax}
-        />
+      </div>
+    );
+  }
+
+  if (media.type === "video") {
+    return (
+      <div className={shellClass}>
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
+          <video
+            src={media.src}
+            poster={media.poster}
+            width={media.width}
+            height={media.height}
+            autoPlay={!prefersReducedMotion}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={media.alt[locale]}
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
       </div>
     );
   }
 
   return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-[8px] border border-border bg-bg",
-        className,
-      )}
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-raised px-3.5 py-2">
-        <span className="inline-flex min-w-0 items-center gap-2 font-mono text-xs tracking-[0.01em] text-fg-secondary">
-          <SpecIcon kind={media.kind} />
-          <span className="truncate">{media.label}</span>
-        </span>
-        <span className="shrink-0 font-mono text-xs text-accent-ink tabular-nums">
-          {media.badge}
-        </span>
-      </div>
+    <div className={shellClass}>
+      <div className="flex flex-col bg-surface sm:aspect-[16/10]">
+        <div
+          className={cn(
+            "flex items-center justify-between gap-3 border-b border-hairline bg-surface-muted font-mono",
+            compact ? "px-3 py-2 text-[11px]" : "px-4 py-2.5 text-xs",
+          )}
+        >
+          <span className="truncate text-ink">{media.label}</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-muted tabular-nums">
+            <span
+              aria-hidden="true"
+              style={{ backgroundColor: project.accentColor }}
+              className="h-1.5 w-1.5 rounded-full"
+            />
+            <span>{media.badge}</span>
+          </span>
+        </div>
 
-      <div
-        className={cn(
-          "flex flex-col justify-center",
-          compact ? "p-3.5" : "aspect-[16/10] p-5 sm:p-6",
-        )}
-      >
-        <div className="divide-y divide-border border-y border-border">
-          {media.rows.map((row) => (
-            <div
-              key={row.key}
-              className={cn(
-                "font-mono text-xs",
-                compact
-                  ? "flex flex-col gap-0.5 py-2.5"
-                  : "flex items-center justify-between gap-4 py-3",
-              )}
-            >
-              <span className="inline-flex min-w-0 items-center gap-2 text-fg-primary">
-                {media.kind === "pipeline" ? (
-                  <CheckCircle2
-                    className="h-3.5 w-3.5 shrink-0 text-accent-ink"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-fg-muted"
-                  />
-                )}
-                <span className={compact ? "text-fg-muted" : "truncate"}>
-                  {row.key}
-                </span>
-              </span>
-              <span
+        <div
+          className={cn(
+            "flex flex-1 flex-col justify-center",
+            compact ? "px-3 py-2" : "px-4 py-3 sm:px-6 sm:py-4",
+          )}
+        >
+          <div className="divide-y divide-hairline">
+            {media.rows.map((row) => (
+              <div
+                key={row.key}
                 className={cn(
-                  "tabular-nums",
-                  compact ? "pl-5 text-xs" : "shrink-0 text-right",
-                  row.highlight ? "text-accent-ink" : "text-fg-secondary",
+                  "flex flex-col gap-0.5 font-mono sm:flex-row sm:items-center sm:justify-between sm:gap-3",
+                  compact
+                    ? "py-1.5 text-[11px] leading-tight"
+                    : "py-1.5 text-[11px] leading-tight sm:py-2.5 sm:text-xs sm:leading-normal md:py-3",
                 )}
               >
-                {row.value}
-              </span>
-            </div>
-          ))}
+                <span className="inline-flex min-w-0 items-center gap-2 text-ink">
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor: row.highlight
+                        ? project.accentColor
+                        : "var(--hairline-strong)",
+                    }}
+                    className="h-1.5 w-1.5 shrink-0 rounded-full"
+                  />
+                  <span className="truncate">{row.key}</span>
+                </span>
+                <span
+                  className={cn(
+                    "pl-3.5 text-left tabular-nums sm:shrink-0 sm:pl-0 sm:text-right",
+                    row.highlight ? "font-medium text-ink" : "text-muted",
+                  )}
+                >
+                  {row.value}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

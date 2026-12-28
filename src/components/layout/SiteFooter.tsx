@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { usePreferences } from "@/components/providers/AppProviders";
 import { profile } from "@/data/profile";
 
@@ -7,19 +9,66 @@ export function SiteFooter() {
   const { copy } = usePreferences();
 
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <span className="font-mono text-xs tabular-nums">
-          © 2026 {profile.name}
+    <footer className="mt-auto px-[var(--gutter)] pt-24 pb-6 sm:pt-28">
+      <div className="flex items-center justify-between gap-4 text-sm font-medium text-muted">
+        <span className="tabular-nums">
+          © 2026
+          <span className="hidden sm:inline"> {profile.name}</span>
         </span>
-        <a
-          href={profile.portfolioRepoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-9 items-center text-sm text-fg-secondary transition-colors duration-150 hover:text-fg-primary"
-        >
-          {copy.footer.source}
-        </a>
+
+        <div className="flex items-center gap-5 sm:gap-6">
+          <Link
+            href="/about/"
+            className="hit-expand transition-colors duration-150 hover:text-ink"
+          >
+            {copy.footer.about}
+          </Link>
+
+          <a
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="hit-expand group inline-flex items-center gap-1 transition-colors duration-150 hover:text-ink"
+          >
+            <span>{copy.footer.github}</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </a>
+
+          <a
+            href={profile.portfolioRepoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="hit-expand group inline-flex items-center gap-1 transition-colors duration-150 hover:text-ink"
+          >
+            <span>{copy.footer.source}</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={1.5}
+              aria-hidden="true"
+            />
+          </a>
+
+          {profile.socials.map((social) => (
+            <a
+              key={social.href}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              className="hit-expand group inline-flex items-center gap-1 transition-colors duration-150 hover:text-ink"
+            >
+              <span>{social.label}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   );

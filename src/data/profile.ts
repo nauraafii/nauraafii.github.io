@@ -24,6 +24,8 @@ export const profile = {
   name: "Naufal Abrar Afifi",
   shortName: "Naufal Afifi",
   handle: "nauraafii",
+  location: "Surabaya, Indonesia",
+  cohortTag: "CE '25",
   siteUrl: "https://nauraafii.github.io",
   githubUrl: "https://github.com/nauraafii",
   portfolioRepoUrl: "https://github.com/nauraafii/nauraafii.github.io",
@@ -40,8 +42,8 @@ export const focusAreas: FocusArea[] = [
       en: "Software & web",
     },
     description: {
-      id: "Antarmuka web berbasis komponen dengan state klien yang terukur, validasi payload runtime, dan standar aksesibilitas WCAG.",
-      en: "Component-driven web interfaces with predictable client state, runtime payload validation, and WCAG accessibility discipline.",
+      id: "Aplikasi web berbasis komponen dengan state terukur dan standar aksesibilitas.",
+      en: "Component-driven web apps with predictable state and accessibility checks.",
     },
     tools: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Base UI"],
   },
@@ -53,15 +55,10 @@ export const focusAreas: FocusArea[] = [
       en: "Computer systems & hardware",
     },
     description: {
-      id: "Fondasi Teknik Komputer meliputi arsitektur komputer, pemrograman sistem tingkat rendah, elektronika digital, dan perangkat tertanam.",
-      en: "Computer Engineering foundations spanning computer architecture, low-level system programming, digital electronics, and embedded systems.",
+      id: "Arsitektur komputer, pemrograman sistem, elektronika digital, dan embedded.",
+      en: "Computer architecture, system programming, digital electronics, and embedded systems.",
     },
-    tools: [
-      "Computer Architecture",
-      "System Programming",
-      "Electronics",
-      "Embedded",
-    ],
+    tools: ["Architecture", "C / Systems", "Electronics", "Embedded"],
   },
   {
     id: "systems-automation",
@@ -71,10 +68,10 @@ export const focusAreas: FocusArea[] = [
       en: "Automation & tooling",
     },
     description: {
-      id: "Alur build deterministik, pinning versi dan SHA workflow, skrip validasi Python, serta pengemasan rilis yang aman diulang.",
-      en: "Deterministic build pipelines, SHA-pinned workflows, Python verification scripts, and repeatable release packaging.",
+      id: "Alur build deterministik, skrip validasi, dan workflow CI/CD yang konsisten.",
+      en: "Deterministic build pipelines, validation scripts, and repeatable CI/CD workflows.",
     },
-    tools: ["Linux", "Bash", "Python", "GitHub Actions", "TOML"],
+    tools: ["Linux", "Bash", "Python", "GitHub Actions"],
   },
 ];
 

@@ -1,26 +1,19 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const ibmPlexSans = IBM_Plex_Sans({
+const geistSans = Geist({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-sans",
+  variable: "--font-geist-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -44,7 +37,7 @@ export const metadata: Metadata = {
       "Project archive across software, systems, automation, and Computer Engineering coursework at PENS.",
     images: [
       {
-        url: "/images/projects/studora-dark.webp",
+        url: "/images/projects/studora-light.webp",
         width: 1440,
         height: 900,
         alt: "Naufal Abrar Afifi portfolio preview",
@@ -56,7 +49,7 @@ export const metadata: Metadata = {
     title: "Naufal Abrar Afifi — Computer Engineering Portfolio",
     description:
       "Project archive across software, systems, automation, and Computer Engineering coursework at PENS.",
-    images: ["/images/projects/studora-dark.webp"],
+    images: ["/images/projects/studora-light.webp"],
   },
 };
 
@@ -64,14 +57,14 @@ const themeInitScript = `
 (function () {
   try {
     var stored = window.localStorage.getItem("theme");
-    var theme = stored === "light" || stored === "dark" ? stored : "dark";
+    var theme = stored === "dark" || stored === "light" ? stored : "light";
     document.documentElement.dataset.theme = theme;
     var locale = window.localStorage.getItem("locale");
     if (locale === "en" || locale === "id") {
       document.documentElement.lang = locale;
     }
   } catch (e) {
-    document.documentElement.dataset.theme = "dark";
+    document.documentElement.dataset.theme = "light";
   }
 })();
 `;
@@ -84,17 +77,17 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      data-theme="dark"
-      className={`${newsreader.variable} ${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-bg text-fg-primary font-sans antialiased">
+      <body className="min-h-screen bg-bg text-ink font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[8px] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-fg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-[6px] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-bg"
         >
           Skip to content
         </a>

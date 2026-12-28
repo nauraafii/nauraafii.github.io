@@ -30,6 +30,16 @@ export type ProjectMedia =
       alt: Record<Locale, string>;
     }
   | {
+      type: "video";
+      src: string;
+      poster: string;
+      width: number;
+      height: number;
+      label: string;
+      badge: string;
+      alt: Record<Locale, string>;
+    }
+  | {
       type: "spec";
       kind: "pipeline" | "architecture" | "metrics";
       label: string;
@@ -47,6 +57,8 @@ export interface Project {
   course?: Record<Locale, string>;
   year: string;
   featured?: boolean;
+  wide?: boolean;
+  accentColor: string;
   repoUrl: string;
   releaseUrl?: string;
   liveUrl?: string;
@@ -70,6 +82,7 @@ export const projects: Project[] = [
     context: "ukm",
     year: "2026",
     featured: true,
+    accentColor: "#b45309",
     repoUrl: "https://github.com/nauraafii/studora-frontend",
     media: {
       type: "themed-image",
@@ -157,6 +170,7 @@ export const projects: Project[] = [
     context: "personal",
     year: "2026",
     featured: true,
+    accentColor: "#0f766e",
     repoUrl: "https://github.com/nauraafii/ytrvx-module",
     releaseUrl: "https://github.com/nauraafii/ytrvx-module/releases/latest",
     media: {
@@ -235,6 +249,7 @@ export const projects: Project[] = [
     context: "ukm",
     year: "2026",
     featured: false,
+    accentColor: "#1d4ed8",
     repoUrl: "https://github.com/nauraafii/softdev-store",
     media: {
       type: "spec",
