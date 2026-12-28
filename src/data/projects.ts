@@ -69,7 +69,7 @@ export interface Project {
   outcomes: Record<Locale, string[]>;
   problem: Record<Locale, string>;
   architecture: Record<Locale, string[]>;
-  verification: Record<Locale, string[]>;
+  verification?: Record<Locale, string[]>;
   stack: string[];
 }
 
@@ -98,27 +98,25 @@ export const projects: Project[] = [
       },
     },
     role: {
-      id: "Prototipe Aplikasi Web & Pengujian E2E",
-      en: "Web Application Prototype & E2E Testing",
+      id: "Prototipe Aplikasi Web",
+      en: "Web Application Prototype",
     },
     summary: {
       id: "Ruang belajar web local-first untuk mahasiswa dengan 12 layar dashboard, asisten AI, dan tema gelap/terang.",
       en: "Local-first study workspace for university students spanning 12 dashboard views, AI assistant UI, and dual themes.",
     },
     archiveLine: {
-      id: "Workspace belajar mahasiswa dengan 12 layar dashboard dan uji aksesibilitas otomatis.",
-      en: "Student study workspace with 12 dashboard views and automated accessibility testing.",
+      id: "Workspace belajar mahasiswa dengan 12 layar dashboard dan penyimpanan lokal.",
+      en: "Student study workspace with 12 dashboard views and local persistence.",
     },
     outcomes: {
       id: [
         "12 layar kerja terpisah melalui route group App Router (auth) dan (dashboard)",
         "Persistensi state lokal dengan Zustand v5 agar alur belajar jalan tanpa backend penuh",
-        "6 spec Playwright dan audit @axe-core/playwright untuk desktop serta mobile",
       ],
       en: [
         "12 workspace screens structured across App Router (auth) and (dashboard) route groups",
         "Client-side persistence with Zustand v5 so study workflows run locally in the browser",
-        "6 Playwright E2E specs paired with @axe-core/playwright audits on desktop and mobile",
       ],
     },
     problem: {
@@ -139,18 +137,6 @@ export const projects: Project[] = [
         "Minimal /api/chat and /api/health route handlers isolating Vercel AI SDK v5 boundaries.",
       ],
     },
-    verification: {
-      id: [
-        "6 suite Playwright menguji state navigasi aktif, modal asisten AI, hidrasi storage, palet aksen, dan tata letak responsif.",
-        "Audit aksesibilitas otomatis menggunakan @axe-core/playwright tanpa pelanggaran serius.",
-        "Typecheck ketat (tsc --noEmit) berjalan otomatis melalui workflow frontend-ci.yml.",
-      ],
-      en: [
-        "6 Playwright specs verify active navigation states, assistant modal behavior, storage hydration, accent palettes, and responsive grids.",
-        "Automated @axe-core/playwright checks validate contrast, landmarks, and keyboard focus across breakpoints.",
-        "Strict TypeScript checking (tsc --noEmit) runs in CI via frontend-ci.yml.",
-      ],
-    },
     stack: [
       "Next.js 16",
       "React 19",
@@ -159,7 +145,6 @@ export const projects: Project[] = [
       "Zustand",
       "Framer Motion",
       "Recharts",
-      "Playwright",
     ],
   },
   {

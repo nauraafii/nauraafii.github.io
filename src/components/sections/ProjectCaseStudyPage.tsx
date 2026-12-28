@@ -264,39 +264,41 @@ export function ProjectCaseStudyPage({ project }: ProjectCaseStudyPageProps) {
               </section>
             </Reveal>
 
-            <Reveal delay={0.06}>
-              <section
-                aria-labelledby="cs-verification"
-                className="grid grid-cols-1 gap-4 border-t border-hairline pt-8 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8"
-              >
-                <h2
-                  id="cs-verification"
-                  className="font-mono text-sm font-medium text-ink"
+            {project.verification && project.verification[locale].length > 0 && (
+              <Reveal delay={0.06}>
+                <section
+                  aria-labelledby="cs-verification"
+                  className="grid grid-cols-1 gap-4 border-t border-hairline pt-8 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8"
                 >
-                  <span className="text-subtle">[</span>
-                  <span className="px-0.5">
-                    {copy.projects.caseStudy.verificationHeading}
-                  </span>
-                  <span className="text-subtle">]</span>
-                </h2>
-                <ul className="max-w-[68ch] space-y-3">
-                  {project.verification[locale].map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-3 text-base leading-[1.65] text-muted"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-0.5 shrink-0 font-mono text-sm text-ink"
+                  <h2
+                    id="cs-verification"
+                    className="font-mono text-sm font-medium text-ink"
+                  >
+                    <span className="text-subtle">[</span>
+                    <span className="px-0.5">
+                      {copy.projects.caseStudy.verificationHeading}
+                    </span>
+                    <span className="text-subtle">]</span>
+                  </h2>
+                  <ul className="max-w-[68ch] space-y-3">
+                    {project.verification[locale].map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-3 text-base leading-[1.65] text-muted"
                       >
-                        ✓
-                      </span>
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </Reveal>
+                        <span
+                          aria-hidden="true"
+                          className="mt-0.5 shrink-0 font-mono text-sm text-ink"
+                        >
+                          ✓
+                        </span>
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </Reveal>
+            )}
 
             <Reveal delay={0.08}>
               <section
