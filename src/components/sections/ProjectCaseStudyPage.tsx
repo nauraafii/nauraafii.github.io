@@ -184,6 +184,7 @@ export function ProjectCaseStudyPage({ project }: ProjectCaseStudyPageProps) {
                 project={project}
                 locale={locale}
                 priority
+                interactive
               />
             </div>
           </div>

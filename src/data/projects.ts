@@ -9,6 +9,20 @@ export interface ProjectSpecRow {
   highlight?: boolean;
 }
 
+export interface ProjectSlide {
+  dark: string;
+  light: string;
+  width: number;
+  height: number;
+  caption: Record<Locale, string>;
+  alt: Record<Locale, string>;
+  fit?: "cover" | "contain";
+  bg?: {
+    dark: string;
+    light: string;
+  };
+}
+
 export type ProjectMedia =
   | {
       type: "themed-image";
@@ -28,6 +42,13 @@ export type ProjectMedia =
       label: string;
       badge: string;
       alt: Record<Locale, string>;
+    }
+  | {
+      type: "slideshow";
+      intervalMs?: number;
+      label: string;
+      badge: string;
+      slides: ProjectSlide[];
     }
   | {
       type: "video";
@@ -313,15 +334,60 @@ export const projects: Project[] = [
     accentColor: "#3f3f46",
     repoUrl: "https://github.com/nauraafii/youtube-zen-mode",
     media: {
-      type: "spec",
-      kind: "architecture",
-      label: "youtube-zen-mode / userscript",
-      badge: "v1.1.0",
-      rows: [
-        { key: "Injection", value: "document-start · attribute CSS" },
-        { key: "Modules", value: "6 toggles · Alt+Z · GM_setValue", highlight: true },
-        { key: "CSP safety", value: "Trusted Types · zero innerHTML" },
-        { key: "Tests", value: "9 node --test regression checks" },
+      type: "slideshow",
+      intervalMs: 3000,
+      label: "youtube-zen-mode",
+      badge: "v1.1.1",
+      slides: [
+        {
+          dark: "/images/projects/youtube-zen-mode-home-dark.webp",
+          light: "/images/projects/youtube-zen-mode-home-light.webp",
+          width: 1280,
+          height: 720,
+          fit: "cover",
+          caption: {
+            id: "Peluncur Beranda",
+            en: "Home Launcher",
+          },
+          alt: {
+            id: "YouTube Zen Mode menampilkan peluncur Focused Viewing bebas umpan algoritmik",
+            en: "YouTube Zen Mode showing the Focused Viewing launcher without algorithmic home feeds",
+          },
+        },
+        {
+          dark: "/images/projects/youtube-zen-mode-settings-dark.webp",
+          light: "/images/projects/youtube-zen-mode-settings-light.webp",
+          width: 328,
+          height: 418,
+          fit: "contain",
+          bg: {
+            dark: "#0f0f0f",
+            light: "#ffffff",
+          },
+          caption: {
+            id: "Menu Pengaturan",
+            en: "Settings Menu",
+          },
+          alt: {
+            id: "Menu pengaturan YouTube Zen Mode dengan 6 tombol toggle modul",
+            en: "YouTube Zen Mode settings popover with 6 modular toggles",
+          },
+        },
+        {
+          dark: "/images/projects/youtube-zen-mode-watch-dark.webp",
+          light: "/images/projects/youtube-zen-mode-watch-light.webp",
+          width: 1280,
+          height: 1180,
+          fit: "cover",
+          caption: {
+            id: "Halaman Tontonan",
+            en: "Watch Page",
+          },
+          alt: {
+            id: "Halaman tontonan YouTube Zen Mode dengan pemutar terpusat tanpa rekomendasi sidebar",
+            en: "YouTube Zen Mode watch page with centered player and hidden sidebar recommendations",
+          },
+        },
       ],
     },
     role: {
