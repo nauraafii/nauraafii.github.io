@@ -170,6 +170,126 @@ export const projects: Project[] = [
   },
   {
     index: "02",
+    slug: "phone-audio-bridge",
+    title: "Phone Audio Bridge",
+    category: "systems",
+    context: "personal",
+    year: "2026",
+    featured: true,
+    accentColor: "#b91c1c",
+    repoUrl: "https://github.com/nauraafii/phone-audio-bridge",
+    releaseUrl: "https://github.com/nauraafii/phone-audio-bridge/releases/latest",
+    media: {
+      type: "slideshow",
+      intervalMs: 3000,
+      label: "phone-audio-bridge",
+      badge: "v2.3.0",
+      slides: [
+        {
+          dark: "/images/projects/phone-audio-bridge-cli.webp",
+          light: "/images/projects/phone-audio-bridge-cli.webp",
+          width: 954,
+          height: 812,
+          fit: "contain",
+          bg: {
+            dark: "#0b0b0d",
+            light: "#0b0b0d",
+          },
+          caption: {
+            id: "Toolbox CLI",
+            en: "CLI Toolbox",
+          },
+          alt: {
+            id: "Toolbox terminal phone-audio-bridge v2.3 menampilkan status stream Wi-Fi UDP Opus, telemetri, dan menu interaktif",
+            en: "phone-audio-bridge v2.3 terminal toolbox showing Wi-Fi UDP Opus stream status, live telemetry, and interactive menu",
+          },
+        },
+        {
+          dark: "/images/projects/phone-audio-bridge-android-dark.webp",
+          light: "/images/projects/phone-audio-bridge-android-light.webp",
+          width: 540,
+          height: 1200,
+          fit: "contain",
+          bg: {
+            dark: "#111113",
+            light: "#f5f4f0",
+          },
+          caption: {
+            id: "Aplikasi Android",
+            en: "Android App",
+          },
+          alt: {
+            id: "Aplikasi penerima Android Phone Audio Bridge dengan meter stereo L/R, telemetri bitrate/loss/buffer, pilihan mode latensi, dan deteksi LAN",
+            en: "Phone Audio Bridge Android receiver showing stereo L/R meter, bitrate/loss/buffer telemetry, latency mode switch, and LAN discovery",
+          },
+        },
+      ],
+    },
+    role: {
+      id: "Streaming Audio Linux ke Android",
+      en: "Linux-to-Android Audio Streaming",
+    },
+    summary: {
+      id: "Streaming audio latensi rendah dari Linux PipeWire ke Android lewat Wi-Fi (Opus/UDP dengan PIN) atau USB ADB (PCM/TCP lossless), memakai sender C11 dan APK Java murni ~39 KB.",
+      en: "Low-latency Linux PipeWire-to-Android audio streaming over Wi-Fi (PIN-authenticated Opus/UDP) or USB ADB (lossless PCM/TCP), pairing a C11 host sender with a ~39 KB pure-Java APK.",
+    },
+    archiveLine: {
+      id: "Sender PipeWire C11, APK Android Java murni ~39 KB, dan toolbox CLI interaktif.",
+      en: "PipeWire C11 sender, ~39 KB pure-Java Android APK, and interactive CLI toolbox.",
+    },
+    outcomes: {
+      id: [
+        "Sender PipeWire C11 dengan framing header 16-byte, Opus 96–256 kbps (20 ms) di UDP :19850, beacon LAN di UDP :19851, autentikasi PIN 6 digit constant-time (PAB_DENY saat salah), dan DTX 1,5 dtk ke keepalive 1 Hz",
+        "Penerima Android Java murni ~39 KB (tanpa Gradle/AndroidX) dengan meter stereo L/R, profil Low latency (40 ms) / Smooth (80 ms), auto-pause AudioTrack saat senyap, pelepasan WifiLock saat idle, dan auto-mute ACTION_AUDIO_BECOMING_NOISY",
+        "Fallback USB ADB lossless (Raw PCM 10 ms via TCP :19850 dengan DEX app_process ~5 KB) serta toolbox CLI phone-audio bermode latar setsid dan konfigurasi chmod 600",
+      ],
+      en: [
+        "C11 PipeWire sender with 16-byte framed headers, Opus 96–256 kbps (20 ms) over UDP :19850, LAN discovery on UDP :19851, 6-digit constant-time PIN auth (PAB_DENY on mismatch), and 1.5 s DTX silence gating to 1 Hz keepalive",
+        "~39 KB CLI-built pure-Java Android receiver (zero Gradle/AndroidX) with custom stereo L/R peak meter, Low latency (40 ms) / Smooth (80 ms) profiles, AudioTrack silence auto-pause, WifiLock idle release, and ACTION_AUDIO_BECOMING_NOISY auto-mute",
+        "Lossless USB ADB fallback (10 ms Raw PCM over TCP :19850 via ~5 KB app_process DEX) plus interactive phone-audio CLI toolbox with setsid background mode and chmod 600 config",
+      ],
+    },
+    problem: {
+      id: "Memakai ponsel Android sebagai speaker nirkabel atau kabel yang stabil bagi desktop Linux PipeWire sering terhambat oleh dependensi aplikasi yang berat, konsumsi baterai saat idle, atau port audio LAN terbuka tanpa autentikasi.",
+      en: "Using an Android phone as a reliable wireless or wired speaker for a Linux PipeWire desktop often runs into bloated client dependencies, idle battery drain, or open unauthenticated LAN audio ports.",
+    },
+    architecture: {
+      id: [
+        "host/sender.c dan host/protocol.h (C11): pengambilan audio PipeWire dengan header 16-byte, Opus/UDP :19850, beacon penemuan LAN UDP :19851, autentikasi PIN 6 digit constant-time, dan silence gating DTX.",
+        "android-app/: APK Java murni ~39 KB hasil build CLI tanpa Gradle/AndroidX berisi AudioBridgeService, StereoMeterView, SegmentedSwitchView, drain burst UDP, pemulihan restart sender, MulticastLock, dan foreground service mediaPlayback.",
+        "android/src/com/phoneaudio/Receiver.java: fallback USB ADB lossless menggunakan Raw PCM 10 ms melalui TCP :19850 via app_process DEX (~5 KB).",
+        "scripts/phone-audio.sh: toolbox interaktif dengan subperintah wifi, usb, pin, logs, status, stop, doctor, dan install-apk beserta penyimpanan konfigurasi chmod 600.",
+      ],
+      en: [
+        "host/sender.c and host/protocol.h (C11): PipeWire capture with 16-byte framing, Opus/UDP :19850, UDP :19851 LAN discovery beacon, constant-time 6-digit PIN auth, and DTX silence gating.",
+        "android-app/: ~39 KB CLI-built pure-Java APK without Gradle/AndroidX featuring AudioBridgeService, StereoMeterView, SegmentedSwitchView, UDP burst drain, sender-restart sequence recovery, MulticastLock, and mediaPlayback foreground service.",
+        "android/src/com/phoneaudio/Receiver.java: lossless USB ADB fallback streaming 10 ms Raw PCM over TCP :19850 via a ~5 KB app_process DEX.",
+        "scripts/phone-audio.sh: interactive CLI toolbox providing wifi, usb, pin, logs, status, stop, doctor, and install-apk subcommands with chmod 600 config storage.",
+      ],
+    },
+    verification: {
+      id: [
+        "tests/test_framing.c memverifikasi ukuran header 16-byte serta asersi panjang frame PCM 10 ms dan 20 ms.",
+        "tests/test_loopback.py menjalankan test_usb_tcp untuk framing TCP lossless dan test_wifi_udp_opus_pin_and_dtx untuk alur Opus, penolakan PIN salah, dan keepalive DTX.",
+      ],
+      en: [
+        "tests/test_framing.c asserts the 16-byte framed header layout and 10 ms / 20 ms PCM frame sizes.",
+        "tests/test_loopback.py exercises test_usb_tcp lossless framing and test_wifi_udp_opus_pin_and_dtx covering Opus streaming, PIN rejection, and DTX keepalive.",
+      ],
+    },
+    stack: [
+      "C11",
+      "PipeWire",
+      "Opus",
+      "Java",
+      "Android SDK",
+      "Bash",
+      "ADB",
+      "UDP / TCP",
+    ],
+  },
+  {
+    index: "03",
     slug: "ytrvx-module",
     title: "YTRVX Module",
     category: "systems",
@@ -248,7 +368,7 @@ export const projects: Project[] = [
     stack: ["Bash", "Python", "GitHub Actions", "TOML", "Morphe CLI"],
   },
   {
-    index: "03",
+    index: "04",
     slug: "softdev-store",
     title: "Softdev Store",
     category: "web",
@@ -324,7 +444,7 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "React 19", "Base UI", "Tailwind v4", "CVA", "Lucide"],
   },
   {
-    index: "04",
+    index: "05",
     slug: "youtube-zen-mode",
     title: "YouTube Zen Mode",
     category: "web",
@@ -447,7 +567,7 @@ export const projects: Project[] = [
     stack: ["JavaScript", "CSS", "Tampermonkey", "Node Test"],
   },
   {
-    index: "05",
+    index: "06",
     slug: "unified-cpu-tamper",
     title: "Unified CPU Tamer",
     category: "systems",
